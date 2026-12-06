@@ -12,3 +12,6 @@ android {
         minSdk = 28
     }
 }
+
+dependencies {
+}
