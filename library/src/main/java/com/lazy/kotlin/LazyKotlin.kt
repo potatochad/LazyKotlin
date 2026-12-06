@@ -1,5 +1,6 @@
 package com.lazy.kotlin
 
+import com.google.gson.Gson
 import androidx.compose.ui.graphics.Color
 
 var cardColor = Color(0xFF1A1A1A)
@@ -27,3 +28,7 @@ val lightGray = Color.LightGray
 val yes = true
 val no = false
 val maxInt = Int.MAX_VALUE
+val gson = Gson()
+val maxLong = Long.MAX_VALUE
+val minInt = Int.MIN_VALUE
+val minLong = Long.MIN_VALUE
