@@ -18,6 +18,20 @@ android {
     }
 }
 
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
+                from(components["release"])
+                groupId = "com.github.potatochad"
+                artifactId = "LazyKotlin"
+                version = "1.0.0"
+            }
+        }
+    }
+}
+
+
 dependencies {
 
 implementation("com.google.code.gson:gson:2.11.0")
