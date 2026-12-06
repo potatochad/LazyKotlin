@@ -1,7 +1,5 @@
 package com.lazy.kotlin.utils
 
-import com.google.gson.Gson
-import androidx.compose.ui.graphics.Color
 // import com.productivity.wind.Imports.Utils.Log.*
 // import com.productivity.wind.Imports.Utils.AppsAndDevice.*
 // import com.productivity.wind.Imports.Utils.ToX.*
@@ -160,13 +158,8 @@ fun <T> r(x: T) = r { mState(x) }
 inline fun <T> r(vararg keys: Any?, crossinline calc: () -> T): T = remember(*keys, calculation = calc)
 
 
-fun Mod.move(s: Any = 0, h: Any = s, w: Any = s): Mod =
-    this.then(
-        Modifier.offset(
-            x = toDp(w), 
-            y = toDp(h)
-        )
-    )
+
+
 
 
 fun <T> Collection<T>.has(item: T): Bool = contains(item)
@@ -472,6 +465,16 @@ fun goTo(
 
 //TRICKY CODE
 /*
+
+fun Mod.move(s: Any = 0, h: Any = s, w: Any = s): Mod =
+    this.then(
+        Modifier.offset(
+            x = toDp(w), 
+            y = toDp(h)
+        )
+    )
+
+	
 fun AndroidSettings(action: Str) {
     startActivity(
 		Intent(action).apply {
