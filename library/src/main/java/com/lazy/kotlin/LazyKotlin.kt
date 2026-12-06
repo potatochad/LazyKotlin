@@ -34,7 +34,7 @@ val minInt = Int.MIN_VALUE
 val minLong = Long.MIN_VALUE
 
 
-val Str.notEmpty: Boolean
+val String.notEmpty: Boolean
     get() = this.isNotEmpty()
 
 
