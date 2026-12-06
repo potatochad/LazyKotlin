@@ -32,3 +32,11 @@ val gson = Gson()
 val maxLong = Long.MAX_VALUE
 val minInt = Int.MIN_VALUE
 val minLong = Long.MIN_VALUE
+
+
+val Str.notEmpty: Boolean
+    get() = this.isNotEmpty()
+
+
+
+    
