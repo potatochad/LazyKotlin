@@ -18,4 +18,13 @@ android {
 }
 
 dependencies {
+
+implementation("com.google.code.gson:gson:2.11.0")
+
+implementation("androidx.compose.ui:ui-graphics:1.7.0")
+implementation("androidx.compose.runtime:runtime:1.7.0")
+
+implementation("androidx.core:core-ktx:1.13.1")
+implementation("org.jetbrains.kotlin:kotlin-reflect:2.0.10")
+
 }
