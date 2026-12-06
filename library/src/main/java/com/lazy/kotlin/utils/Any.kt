@@ -41,63 +41,6 @@ import android.webkit.*
 import androidx.compose.ui.text.*
 import android.os.Looper
 
-fun AndroidSettings(action: Str) {
-    startActivity(
-		Intent(action).apply {
-			addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-		}
-	)
-}
-
-
-fun MainThreadOnly() {
-    val thread = Thread.currentThread()
-	val isMain = Looper.myLooper() == Looper.getMainLooper()
-	
-    if (!isMain) Vlog("Must run on main thread, currently: ${thread.name}")
-}
-
-
-fun Float.fromTo(from: Float, to: Float) = coerceIn(from, to)
-
-
-@Composable
-fun getW(): Float {
-    return toF(BoxWithConstraints {
-        toInt(maxWidth)
-    })
-}
-
-@Composable
-fun getH(): Float {
-    return toF(BoxWithConstraints {
-        toInt(maxHeight)
-    })
-}
-
-
-
-
-fun ProgressColor(progress: Float): Color {
-	return when {
-		progress < 0.33f -> Color.Red
-		progress < 0.66f -> Color.Yellow
-		else -> Color.Green
-	}
-}
-
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun ComposeCanBeTiny(ui: ui) {
-	CompositionLocalProvider(
-		LocalMinimumInteractiveComponentEnforcement provides false
-	) {
-		ui()
-	}
-}
-
-
 
 //colors
 var cardColor = Color(0xFF1A1A1A)
@@ -526,4 +469,64 @@ fun goTo(
 }
 
 
+
+//TRICKY CODE
+/*
+fun AndroidSettings(action: Str) {
+    startActivity(
+		Intent(action).apply {
+			addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+		}
+	)
+}
+
+
+fun MainThreadOnly() {
+    val thread = Thread.currentThread()
+	val isMain = Looper.myLooper() == Looper.getMainLooper()
+	
+    if (!isMain) Vlog("Must run on main thread, currently: ${thread.name}")
+}
+
+
+fun Float.fromTo(from: Float, to: Float) = coerceIn(from, to)
+
+
+@Composable
+fun getW(): Float {
+    return toF(BoxWithConstraints {
+        toInt(maxWidth)
+    })
+}
+
+@Composable
+fun getH(): Float {
+    return toF(BoxWithConstraints {
+        toInt(maxHeight)
+    })
+}
+
+
+
+
+fun ProgressColor(progress: Float): Color {
+	return when {
+		progress < 0.33f -> Color.Red
+		progress < 0.66f -> Color.Yellow
+		else -> Color.Green
+	}
+}
+
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ComposeCanBeTiny(ui: ui) {
+	CompositionLocalProvider(
+		LocalMinimumInteractiveComponentEnforcement provides false
+	) {
+		ui()
+	}
+}
+
+*/
 
