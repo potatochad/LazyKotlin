@@ -153,34 +153,6 @@ fun RunJs(script: Str): Any? {
 }
 
 
-
-@Composable
-fun OnceEach(
-    s: Any = 1000,
-    condition: () -> Bool = { yes },
-    action: Wait
-) {
-	RunOnce {
-		while (condition()) {
-			action()
-			delay(toL(s))
-		}
-	}
-}
-fun Each(
-	s: Any = 1000,
-    condition: () -> Bool = { yes },
-    action: Do
-) {
-	Do {
-		while (condition()) {
-			action()
-			delay(toL(s))
-		}
-	}
-}
-
-
 @Composable
 fun RunOnce(
     key1: Any? = Unit,
@@ -218,6 +190,35 @@ fun <T> runHeavyTask(
 
 
 /*
+fun Each(
+	s: Any = 1000,
+    condition: () -> Bool = { yes },
+    action: Do
+) {
+	Do {
+		while (condition()) {
+			action()
+			delay(toL(s))
+		}
+	}
+}
+
+
+@Composable
+fun OnceEach(
+    s: Any = 1000,
+    condition: () -> Bool = { yes },
+    action: Wait
+) {
+	RunOnce {
+		while (condition()) {
+			action()
+			delay(toL(s))
+		}
+	}
+}
+
+
 fun wait(x: Any = 20, Do: Wait) {
     appScope.launch {
 		try {
