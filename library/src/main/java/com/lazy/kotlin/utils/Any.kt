@@ -246,24 +246,6 @@ fun isMStateInt(x: Any?): Bool = x is mState_<*> && x.it is Int
 
 fun faded(color: Color, alpha: Float = 0.4f) = color.copy(alpha = alpha)
 
-fun Color.darker(percent: Any): Color {
-    val f = (1f - toF(percent)).coerceIn(0f, 1f)
-    return Color(
-        red = (red * f).coerceIn(0f, 1f),
-        green = (green * f).coerceIn(0f, 1f),
-        blue = (blue * f).coerceIn(0f, 1f),
-        alpha = alpha
-    )
-}
-
-
-fun getTextAsset(fileName: Str) = App.assets.open(fileName).bufferedReader().use { it.readText() }
-
-
-// ✴️ PERMISSION RENAMESSS
-fun startActivity(intent: Intent) {
-    App.startActivity(intent)
-}
 
 
 //remember or (r) means composable or the output can change over time, screen rotation or other function change.
@@ -275,34 +257,6 @@ fun rLocalTextStyle(): TextStyle = LocalTextStyle.current
 
 @Composable
 fun rLocalTextSpanStyle(): SpanStyle = rLocalTextStyle().toSpanStyle()
-
-
-
-fun <R> (() -> R)?.doOr(
-    fallback: () -> R
-): R = this?.invoke() ?: fallback()
-
-
-fun <A, R> ((A) -> R)?.doOr(
-    a: A,
-    fallback: () -> R
-): R = this?.invoke(a) ?: fallback()
-
-
-fun <A, B, R> ((A, B) -> R)?.doOr(
-    a: A,
-    b: B,
-    fallback: () -> R
-): R = this?.invoke(a, b) ?: fallback()
-
-
-fun <A, B, C, R> ((A, B, C) -> R)?.doOr(
-    a: A,
-    b: B,
-    c: C,
-    fallback: () -> R
-): R = this?.invoke(a, b, c) ?: fallback()
-
 
 
 
@@ -333,9 +287,6 @@ fun RemoteViews.onClick(
 
 
 
-
-
-// no courotines!! 
 class OneWorker {
     private val scope = CoroutineScope(Dispatchers.IO)
     private val queue = Channel<suspend () -> Unit>()
@@ -353,26 +304,24 @@ class OneWorker {
     }
 }
 
-class OneAtATime {
-    private val mutex = Mutex()
 
-    fun <T> use(block: suspend () -> T): Deferred<T> {
-		return appScope.async {
-			mutex.withLock {
-				block()
-			}
-		}
-	}
-	fun <T> lazyUse(block: suspend () -> T) {
-		appScope.async {
-			mutex.withLock {
-				block()
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+//TRICKY CODE
+/*
+
+// ✴️ PERMISSION RENAMESSS
+fun startActivity(intent: Intent) {
+    App.startActivity(intent)
 }
-
-
 
 
 
@@ -428,8 +377,41 @@ fun goTo(
 
 
 
-//TRICKY CODE
-/*
+class OneAtATime {
+    private val mutex = Mutex()
+
+    fun <T> use(block: suspend () -> T): Deferred<T> {
+		return appScope.async {
+			mutex.withLock {
+				block()
+			}
+		}
+	}
+	fun <T> lazyUse(block: suspend () -> T) {
+		appScope.async {
+			mutex.withLock {
+				block()
+			}
+		}
+	}
+}
+
+
+fun Color.darker(percent: Any): Color {
+    val f = (1f - toF(percent)).coerceIn(0f, 1f)
+    return Color(
+        red = (red * f).coerceIn(0f, 1f),
+        green = (green * f).coerceIn(0f, 1f),
+        blue = (blue * f).coerceIn(0f, 1f),
+        alpha = alpha
+    )
+}
+
+
+fun getTextAsset(fileName: Str) = App.assets.open(fileName).bufferedReader().use { it.readText() }
+
+
+
 
 fun DatePickerState.date(date: Any?) {
     this.selectedDateMillis = toLocalDate(date).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
