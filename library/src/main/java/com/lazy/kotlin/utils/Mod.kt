@@ -15,6 +15,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.*
 import androidx.compose.foundation.gestures.*
 import androidx.compose.ui.input.pointer.*
+import com.lazy.kotlin.utils.toX.*
+
 
 
 fun Mod.space(s: Any): Mod = padding(toDp(s))
