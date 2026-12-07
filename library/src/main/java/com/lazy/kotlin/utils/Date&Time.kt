@@ -1,12 +1,29 @@
-package com.productivity.wind.Imports.Utils
+package com.lazy.kotlin.utils
 
-import com.productivity.wind.Imports.Utils.ToX.*
+//import com.productivity.wind.Imports.Utils.ToX.*
 import androidx.compose.runtime.*
 import com.productivity.wind.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import java.time.LocalDate
 
+
+fun Time(s: Int, pattern: Str = "HH:MM:SS"): Str {
+    val h = s / 3600
+    val m = (s % 3600) / 60
+    val sec = s % 60
+
+    return pattern
+        .replace("HH", "%02d".format(h))
+        .replace("H", h.toString())
+        .replace("MM", "%02d".format(m))
+        .replace("M", m.toString())
+        .replace("SS", "%02d".format(sec))
+        .replace("S", sec.toString())
+}
+
+
+/*
 fun now() = System.currentTimeMillis()
 fun TimeMillis() = System.currentTimeMillis()
 
@@ -45,19 +62,7 @@ fun taskDueToday(x: Schedule): Bool {
 	
 }
 
-fun Time(s: Int, pattern: Str = "HH:MM:SS"): Str {
-    val h = s / 3600
-    val m = (s % 3600) / 60
-    val sec = s % 60
 
-    return pattern
-        .replace("HH", "%02d".format(h))
-        .replace("H", h.toString())
-        .replace("MM", "%02d".format(m))
-        .replace("M", m.toString())
-        .replace("SS", "%02d".format(sec))
-        .replace("S", sec.toString())
-}
 
 
 @kotlinx.serialization.Serializable
@@ -67,3 +72,5 @@ data class Schedule(
     var daysOfWeek: Str = "MO TU WE TH FR SA SU", // only for weekly: MO TU WE TH FR SA SU   
     var startDate: Str = Bar.lastDate, // 2020-11-29
 )
+
+*/
