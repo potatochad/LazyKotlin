@@ -202,17 +202,6 @@ fun RunOnce(
     }
 }
 
-fun wait(x: Any = 20, Do: Wait) {
-    appScope.launch {
-		try {
-			wait(x)
-			Do()
-		} catch (e: Exception) {
-			log("<fun wait>: ${e.message}")
-		}
-    }
-}
-suspend fun wait(x: Any = 20) { delay(toL(x)) }
 
 fun <T> runHeavyTask(
     task: () -> T,         
@@ -229,6 +218,21 @@ fun <T> runHeavyTask(
 
 
 /*
+fun wait(x: Any = 20, Do: Wait) {
+    appScope.launch {
+		try {
+			wait(x)
+			Do()
+		} catch (e: Exception) {
+			log("<fun wait>: ${e.message}")
+		}
+    }
+}
+
+
+suspend fun wait(x: Any = 20) { delay(toL(x)) }
+
+
 class LazyBatch(
     val update: Do,
     val delay: Long = 50
