@@ -17,11 +17,6 @@ import androidx.compose.foundation.gestures.*
 import androidx.compose.ui.input.pointer.*
 
 
-fun Mod.space(s: Any): Mod = padding(toDp(s))
-fun Mod.space(x: Any, y: Any): Mod = padding(toDp(x), toDp(y))
-fun Mod.space(start: Any? = null, top: Any? = null, end: Any? = null, bottom: Any? = null): Mod = padding(toDp(start), toDp(top), toDp(end), toDp(bottom))
-
-
 typealias Mod = Modifier
 
 fun Mod.w(min: Any?, max: Any? = min) = this.widthIn(max = toDp(max), min = toDp(min))
@@ -163,3 +158,13 @@ fun AutoVerticalArrangement(mod: Mod): Arrangement.Vertical {
         else -> Arrangement.Top
     }
 }
+
+
+
+/*
+fun Mod.space(s: Any): Mod = padding(toDp(s))
+fun Mod.space(x: Any, y: Any): Mod = padding(toDp(x), toDp(y))
+fun Mod.space(start: Any? = null, top: Any? = null, end: Any? = null, bottom: Any? = null): Mod = padding(toDp(start), toDp(top), toDp(end), toDp(bottom))
+
+
+*/
