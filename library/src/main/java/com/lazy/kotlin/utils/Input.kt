@@ -137,10 +137,11 @@ class InputField(
     fun size(x: Int): InputField{ UIStr.size(x); return this }
     fun size(x: Float): InputField{ UIStr.size(x); return this }
     fun size(x: TextUnit): InputField{ UIStr.size(x); return this }
-
 }
 
 
+
+/*
 fun FixedInputScroll(
     text: TextFieldValue,
     done: mState_<Bool>,
@@ -161,3 +162,5 @@ fun FixedInputScroll(
 		scroll.toBottom()
 	}
 }
+
+*/
