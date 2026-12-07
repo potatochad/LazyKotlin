@@ -187,20 +187,7 @@ fun Any?.commonType() = when (this) {
 }
 
 
-val MakeTxtFile = ActivityResultContracts.CreateDocument("text/plain")
 
-fun TxtFileToMap(ctx: ctx, uri: Uri, fileMap: MutableMap<Str, Str>) {
-    ctx.contentResolver.openInputStream(uri)?.bufferedReader()?.useLines { lines ->
-        lines.forEach { line ->
-            if (!line.contains("=")) {
-                Vlog("Error...corrupted data")
-                return@forEach
-            }
-            val (key, value) = line.split("=", limit = 2)
-            fileMap[key] = value
-        }
-    }
-}
 
 
 
@@ -225,28 +212,6 @@ val mState_<Web?>.url: Str
 
 
 
-
-fun DatePickerState.date(date: Any?) {
-    this.selectedDateMillis = toLocalDate(date).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-}
-
-fun DatePickerState.goTo(date: Any?) {
-    var date2 = toLocalDate(date)
-    val millis = YearMonth.of(date2.year, date2.monthValue)
-        .atDay(1)
-        .atStartOfDay()
-        .toInstant(ZoneOffset.UTC)
-        .toEpochMilli()
-
-    // Apply it
-    this.displayedMonthMillis = millis
-}
-
-
-
-fun Str.isBefore(x: Str): Bool = toLocalDate(this).isBefore(toLocalDate(x))
-fun Str.isAfter(x: Str): Bool = toLocalDate(this).isAfter(toLocalDate(x))
-fun Str.isEqual(x: Str): Bool = toLocalDate(this).isEqual(toLocalDate(x))
 
 
 val LocalDate.words: Str
@@ -465,6 +430,47 @@ fun goTo(
 
 //TRICKY CODE
 /*
+
+fun DatePickerState.date(date: Any?) {
+    this.selectedDateMillis = toLocalDate(date).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+}
+
+fun DatePickerState.goTo(date: Any?) {
+    var date2 = toLocalDate(date)
+    val millis = YearMonth.of(date2.year, date2.monthValue)
+        .atDay(1)
+        .atStartOfDay()
+        .toInstant(ZoneOffset.UTC)
+        .toEpochMilli()
+
+    // Apply it
+    this.displayedMonthMillis = millis
+}
+
+
+
+fun Str.isBefore(x: Str): Bool = toLocalDate(this).isBefore(toLocalDate(x))
+fun Str.isAfter(x: Str): Bool = toLocalDate(this).isAfter(toLocalDate(x))
+fun Str.isEqual(x: Str): Bool = toLocalDate(this).isEqual(toLocalDate(x))
+
+
+
+
+val MakeTxtFile = ActivityResultContracts.CreateDocument("text/plain")
+
+fun TxtFileToMap(ctx: ctx, uri: Uri, fileMap: MutableMap<Str, Str>) {
+    ctx.contentResolver.openInputStream(uri)?.bufferedReader()?.useLines { lines ->
+        lines.forEach { line ->
+            if (!line.contains("=")) {
+                Vlog("Error...corrupted data")
+                return@forEach
+            }
+            val (key, value) = line.split("=", limit = 2)
+            fileMap[key] = value
+        }
+    }
+}
+
 
 fun Mod.move(s: Any = 0, h: Any = s, w: Any = s): Mod =
     this.then(
