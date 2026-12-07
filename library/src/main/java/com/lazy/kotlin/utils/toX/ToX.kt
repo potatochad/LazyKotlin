@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.Dp
 import java.time.*
 import android.graphics.drawable.Drawable
 import android.webkit.*
-import com.productivity.wind.Imports.Utils.*
+import com.lazy.kotlin.utils.*
 import com.google.android.gms.maps.model.*
 import com.google.maps.android.compose.*
 import kotlin.math.*
@@ -171,6 +171,7 @@ fun toUI(it: Any?): UI {
     }
 }
 
+/*
 fun toBitmap(it: Any?): Bitmap {
     var default = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
     val context = App
@@ -198,6 +199,7 @@ fun toBitmap(it: Any?): Bitmap {
         default
     }
 }
+*/
 
 
 
@@ -245,7 +247,11 @@ fun toHumanReadableAmountWritten(n: Int): Str {
     return Str(*parts.take(2).toTypedArray())
 }
 
+/*
+
 fun toUIStr(it: Any?): UIStr = when (it) {
     is UIStr -> it
     else -> UIStr(toStr(it))
 }
+
+*/
