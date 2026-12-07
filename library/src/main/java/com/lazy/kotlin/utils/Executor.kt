@@ -1,6 +1,12 @@
 package com.lazy.kotlin.utils
 
 /*
+import com.productivity.wind.Imports.UI_visible.*
+import com.productivity.wind.Imports.Utils.*
+import com.productivity.wind.R
+import com.productivity.wind.Imports.*
+import com.productivity.wind.Screens.*
+import com.productivity.wind.*
 import com.productivity.wind.Imports.Utils.SaveData.List.*
 import com.productivity.wind.Imports.Utils.Log.*
 import com.productivity.wind.Imports.Utils.Generic_list.*
@@ -50,7 +56,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import android.net.Uri
 import android.widget.Toast
-import com.productivity.wind.*
 import java.util.UUID
 import java.lang.reflect.Type
 import kotlin.collections.*
@@ -85,16 +90,13 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import com.productivity.wind.Screens.*
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.layout.*
 import android.graphics.drawable.Drawable
 import android.content.pm.*
-import com.productivity.wind.Imports.*
 import java.util.*
-import com.productivity.wind.R
 import kotlin.reflect.full.*
 import androidx.compose.ui.focus.*
 import androidx.activity.result.contract.ActivityResultContract
@@ -123,7 +125,6 @@ import androidx.navigation.*
 import android.webkit.*
 import org.jetbrains.kotlin.cli.jvm.K2JVMCompiler
 import org.jetbrains.kotlin.cli.common.ExitCode
-import com.productivity.wind.Imports.Utils.*
 import android.location.*
 import androidx.core.content.*
 import androidx.compose.ui.text.*
@@ -136,55 +137,11 @@ import android.net.*
 import androidx.lifecycle.*
 import kotlinx.coroutines.flow.*
 import androidx.compose.ui.window.*
-import com.productivity.wind.Imports.UI_visible.*
 import android.os.Process.*
 import android.content.ClipData
 import android.content.ClipboardManager
 import org.mozilla.javascript.Context
 import org.mozilla.javascript.Scriptable
-
-
-class LazyBatch(
-    val update: Do,
-    val delay: Long = 50
-) {
-    private val actions = linkedMapOf<Any, Do>()
-    private var depth = 0
-    private var job: Job? = null
-
-    operator fun invoke(block: Do) {
-		MainThreadOnly()
-        depth++
-        try { block() }
-        finally {
-            if (--depth == 0) flush()
-        }
-    }
-
-    operator fun <T> invoke(value: T, Do: Do? = null) =
-        By(value).onSet { _, id, _ ->
-			MainThreadOnly()
-            actions[id] = Do ?: update
-            if (depth == 0) schedule()
-        }
-
-    private fun schedule() {
-		MainThreadOnly()
-        job?.cancel()
-        job = appScope.launch {
-            delay(delay)
-            flush()
-        }
-    }
-
-    private fun flush() {
-		MainThreadOnly()
-        job?.cancel()
-        val pending = actions.values.toList()
-        actions.clear()
-        pending.forEach { it() }
-    }
-}
 
 
 
@@ -272,6 +229,49 @@ fun <T> runHeavyTask(
 
 
 /*
+class LazyBatch(
+    val update: Do,
+    val delay: Long = 50
+) {
+    private val actions = linkedMapOf<Any, Do>()
+    private var depth = 0
+    private var job: Job? = null
+
+    operator fun invoke(block: Do) {
+		// MainThreadOnly()
+        depth++
+        try { block() }
+        finally {
+            if (--depth == 0) flush()
+        }
+    }
+
+    operator fun <T> invoke(value: T, Do: Do? = null) =
+        By(value).onSet { _, id, _ ->
+			// MainThreadOnly()
+            actions[id] = Do ?: update
+            if (depth == 0) schedule()
+        }
+
+    private fun schedule() {
+		// MainThreadOnly()
+        job?.cancel()
+        job = appScope.launch {
+            delay(delay)
+            flush()
+        }
+    }
+
+    private fun flush() {
+		// MainThreadOnly()
+        job?.cancel()
+        val pending = actions.values.toList()
+        actions.clear()
+        pending.forEach { it() }
+    }
+}
+
+
 
 inline fun check(
     condition: Bool,
