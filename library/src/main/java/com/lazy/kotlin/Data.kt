@@ -25,6 +25,8 @@ import java.lang.ref.WeakReference
 
 internal lateinit var App: Context
 internal lateinit var pkgMyApp: Str
+internal lateinit var permission: ActivityResultLauncher<Str>
+
 
 
 object LazyKotlin {
@@ -32,6 +34,11 @@ object LazyKotlin {
     fun Init(context: Context) {
         App = context.applicationContext
         pkgMyApp = App.packageName
+
+        permission = registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        )
+        
     }
 }
 
