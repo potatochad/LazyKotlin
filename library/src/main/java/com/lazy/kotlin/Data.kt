@@ -81,12 +81,14 @@ object LazyKotlin {
 		appNonUIScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 		
 
+		/*
         try {
 			AppCrash.printLastCrash(App)
 			AppCrash.install(App)
 		} catch(e: Exception){
 			Vlog("Logs crashed: ${e.message}")
         }
+		*/
 
         
 
