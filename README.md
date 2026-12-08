@@ -25,10 +25,9 @@ class MyApplication : Application() {
 
 ## How it works
 
-`LazyKotlin.Init(context)` stores `context.applicationContext`, rather than the Activity context.
+`LazyKotlin.Init(context)` stores `applicationContext`, rather than the Activity context and creating a weak reference to activity context and using it when needed.
 
 This means:
-
 - The context belongs to the application.
 - It remains available beyond an individual Activity's lifecycle.
 - The library does not need to depend on the importing application's own classes.
