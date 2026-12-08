@@ -10,7 +10,6 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import androidx.activity.result.contract.ActivityResultContracts
-import com.productivity.wind.*
 import androidx.compose.runtime.getValue
 import android.content.Intent
 import androidx.navigation.NavHostController
