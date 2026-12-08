@@ -68,7 +68,7 @@ object LazyKotlin {
         )
         appWorker = OneWorker()
 
-        appScope = App.lifecycleScope
+        appScope = activity.lifecycleScope
 		appNonUIScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 		
 
