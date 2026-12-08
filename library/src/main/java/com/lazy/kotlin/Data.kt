@@ -22,6 +22,11 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.core.view.*
 import androidx.lifecycle.*
 import java.lang.ref.WeakReference
+import android.app.Activity
+import android.app.Application
+import android.os.Bundle
+
+
 
 internal lateinit var App: Context
 internal lateinit var pkgMyApp: Str
@@ -63,6 +68,10 @@ object LazyKotlin {
         AppActivity.it = activity
         pkgMyApp = App.packageName
 
+		activity.application.registerActivityLifecycleCallbacks(
+			LazyKotlinLifecycle()
+		)
+
         permission = registerForActivityResult(
             ActivityResultContracts.RequestPermission()
         )
@@ -81,11 +90,9 @@ object LazyKotlin {
 
         
 
-        //--------UI LOADING-------
         HandleIntent(intent)
 		
 		AppStart_beforeUI()
-        
         
     }
 
@@ -100,17 +107,62 @@ object LazyKotlin {
 
 		
     }
+}
 
-    fun OnResume()
-    fun OnDestroyed(){
-        // prevents accidentally clearing a newer Activity.
-		if (AppActivity.it === this) {
-			AppActivity.it = null
-        }
+
+internal fun OnResume(){
+	
+}
+internal fun OnDestroyed(){
+	// prevents accidentally clearing a newer Activity.
+	if (AppActivity.it === this) {
+		AppActivity.it = null
+	}
+}
+internal fun OnLeaveApp(){
+	
+}
+internal fun OnNewIntent(intent: Intent){
+	HandleIntent(intent)
+}
+
+
+
+//Even on activity delete keeps tracking
+class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
+
+    override fun onActivityCreated(
+        activity: Activity,
+        savedInstanceState: Bundle?
+    ) {
+        OnCreated(activity, savedInstanceState)
     }
-    fun OnLeaveApp()
-    fun OnNewIntent(intent: Intent){
-        HandleIntent(intent)
+
+    override fun onActivityStarted(activity: Activity) {
+        OnStarted(activity)
+    }
+
+    override fun onActivityResumed(activity: Activity) {
+        OnResume(activity)
+    }
+
+    override fun onActivityPaused(activity: Activity) {
+        OnPaused(activity)
+    }
+
+    override fun onActivityStopped(activity: Activity) {
+        OnStopped(activity)
+    }
+
+    override fun onActivitySaveInstanceState(
+        activity: Activity,
+        outState: Bundle
+    ) {
+        OnSaveInstanceState(activity, outState)
+    }
+
+    override fun onActivityDestroyed(activity: Activity) {
+        OnDestroyed(activity)
     }
 }
 
@@ -118,13 +170,3 @@ object LazyKotlin {
 
 
 
-
-
-
-
-
-
-
-
-
-			
