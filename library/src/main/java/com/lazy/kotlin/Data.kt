@@ -22,15 +22,12 @@ import androidx.core.view.*
 import androidx.lifecycle.*
 import java.lang.ref.WeakReference
 
+internal lateinit var App: Context
+internal lateinit var pkgMyApp: Str
+
 
 object LazyKotlin {
-    lateinit var App: Context
-        private set
-
-    lateinit var pkgMyApp: Str
-        private set
-
-
+    
     fun Init(context: Context) {
         App = context.applicationContext
         pkgMyApp = App.packageName
