@@ -22,7 +22,7 @@ import android.app.admin.DeviceAdminReceiver
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.view.accessibility.AccessibilityManager
 
-
+/*
 
 class MyAdminReceiver : DeviceAdminReceiver()
 	
@@ -263,6 +263,28 @@ fun GotInternet(): Bool {
     if (!isConnected) Vlog("No internet")
     return isConnected
 }
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//✴️✴️✴️✴️✴️STOPPPPPPPP
 
 
 /*
