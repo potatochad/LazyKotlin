@@ -27,8 +27,13 @@ object LazyKotlin {
     lateinit var App: Context
         private set
 
+    lateinit var pkgMyApp: Str
+        private set
+
+
     fun Init(context: Context) {
         App = context.applicationContext
+        pkgMyApp = App.packageName
     }
 }
 
