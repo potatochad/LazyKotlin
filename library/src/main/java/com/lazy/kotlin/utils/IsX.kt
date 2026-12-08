@@ -1,4 +1,4 @@
-package com.productivity.wind.Imports.Utils
+package com.lazy.kotlin.utils
 
 
 fun isString(clazz: Class<*>) =
