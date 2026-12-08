@@ -1,5 +1,7 @@
 package com.lazy.kotlin.utils
 
+import com.lazy.kotlin.*
+
 
 fun isString(clazz: Class<*>) =
     clazz == String::class.java
