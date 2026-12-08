@@ -50,6 +50,8 @@ import java.util.logging.*
 import kotlin.math.*
 
 
+/*
+
 typealias NotificationBuilder = NotificationCompat.Builder
 fun NotificationBuilder() = NotificationBuilder(App, channelId).icon(myAppRes)
 fun NotificationManager() = SystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -84,3 +86,4 @@ fun RemoteViews.click(id: Int, pendingIntent: PendingIntent) = setOnClickPending
 fun RemoteViews.color(id: Int, color: Int) = setTextColor(id, color)
 
 
+*/
