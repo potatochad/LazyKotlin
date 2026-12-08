@@ -68,13 +68,17 @@ object LazyKotlin {
         // AppActivity.it = activity
         pkgMyApp = App.packageName
 
+		/*
 		activity.application.registerActivityLifecycleCallbacks(
 			LazyKotlinLifecycle()
 		)
+		*/
 
+		/*
         permission = activity.registerForActivityResult(
             ActivityResultContracts.RequestPermission()
         )
+		*/
         appWorker = OneWorker()
 
         appScope = activity.lifecycleScope
@@ -134,9 +138,8 @@ internal fun OnNewIntent(intent: Intent){
 
 
 //Even on activity delete keeps tracking
+/*
 class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
-
-	/*
     override fun onActivityCreated(
         activity: Activity,
         savedInstanceState: Bundle?
@@ -170,9 +173,9 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
     override fun onActivityDestroyed(activity: Activity) {
         OnDestroyed(activity)
     }
-	*/
+	
 }
-
+*/
 
 
 
