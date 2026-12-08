@@ -1,5 +1,6 @@
 package com.lazy.kotlin            
 
+import com.lazy.kotlin.utils.*
 import android.app.*
 import androidx.compose.ui.unit.*
 import androidx.compose.runtime.*
