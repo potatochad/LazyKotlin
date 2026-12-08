@@ -92,12 +92,13 @@ object LazyKotlin {
 
         
 
-        HandleIntent(intent)
+        //HandleIntent(intent)
 		
-		AppStart_beforeUI()
+		//AppStart_beforeUI()
         
     }
 
+	@Composable
     fun InitOnSetContent(){
         AppDensity = LocalDensity.current.density
 		scope = rememberCoroutineScope()
@@ -105,7 +106,7 @@ object LazyKotlin {
 		AppNav = rememberNavController()
 		AppH = LocalConfiguration.current.screenHeightDp.dp
 		AppW = LocalConfiguration.current.screenWidthDp.dp
-		AppLazyH = AppH - Device.bottomBarHeight()
+		//AppLazyH = AppH - Device.bottomBarHeight()
 
 		
     }
@@ -125,7 +126,7 @@ internal fun OnLeaveApp(){
 	
 }
 internal fun OnNewIntent(intent: Intent){
-	HandleIntent(intent)
+	//HandleIntent(intent)
 }
 
 
