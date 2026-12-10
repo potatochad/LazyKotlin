@@ -1,6 +1,6 @@
-package com.productivity.wind.Imports.Utils
+package com.lazy.kotlin.utils
 
-import com.productivity.wind.Imports.Utils.ToX.*
+// import com.productivity.wind.Imports.Utils.ToX.*
 import androidx.compose.foundation.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.CoroutineScope
@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.foundation.gestures.*
 import androidx.compose.foundation.lazy.*
 
-
+/*
 var Scroll.it: Int
     get() = this.value
     set(value) {
@@ -98,3 +98,5 @@ fun Scroll() = rememberScrollState()
 fun r_Scroll() = rememberScrollState()
 @Composable
 fun LazyList() = rememberLazyListState()
+
+*/
