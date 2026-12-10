@@ -1,10 +1,12 @@
-package com.productivity.wind.Imports.Utils.VarVal
+package com.lazy.kotlin.utils.varVal
 
 import androidx.compose.runtime.*
 import kotlin.collections.*
 import androidx.compose.runtime.getValue
-import com.productivity.wind.Imports.Utils.*
+// import com.productivity.wind.Imports.Utils.*
 
+
+/*
 
 class By<T>(value: T){
 	var it by mState(value)
@@ -71,3 +73,7 @@ fun <T> By<T>.onFirstGetOrSet(
     onGet { property -> first(property) }
     onSet { property, _, _ -> first(property) }
 }
+
+
+
+*/
