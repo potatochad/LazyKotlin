@@ -1,6 +1,7 @@
 @file:Suppress("UNCHECKED_CAST")
-package com.productivity.wind.Imports.Utils.VarVal
+package com.lazy.kotlin.utils.varVal
 
+/*
 import com.productivity.wind.Imports.Utils.Log.*
 import com.productivity.wind.Imports.Utils.AppsAndDevice.*
 import com.productivity.wind.Imports.Utils.ToX.*
@@ -221,3 +222,7 @@ class MapVarInfo {
 	val empty: Bool
     	get() = map.isEmpty()
 }
+
+
+
+*/
