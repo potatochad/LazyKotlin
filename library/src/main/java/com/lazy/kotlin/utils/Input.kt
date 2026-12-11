@@ -2,10 +2,8 @@
 
 package com.lazy.kotlin.utils
 
-/*
-import com.productivity.wind.Imports.Utils.ToX.*
-import com.productivity.wind.Imports.Utils.String.*
-*/
+import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.string.*
 import androidx.compose.ui.text.input.*
 import androidx.compose.runtime.*
 import android.content.*
