@@ -1,7 +1,7 @@
 package com.lazy.kotlin.utils
 
-// import com.productivity.wind.Imports.Utils.Log.*
-// import com.productivity.wind.Imports.Utils.AppsAndDevice.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.appsanddevice.*
 import android.app.*
 import androidx.core.app.*
 import android.os.*
@@ -10,8 +10,8 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import android.content.Intent
-// import com.productivity.wind.Imports.Utils.*
-// import com.productivity.wind.Imports.UI_visible.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui_visible.*
 import kotlin.reflect.KClass
 
 /*
