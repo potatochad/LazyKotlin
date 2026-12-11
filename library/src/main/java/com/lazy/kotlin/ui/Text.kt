@@ -1,5 +1,6 @@
-package com.productivity.wind.Imports.UI_visible
+package com.lazy.kotlin.ui
 
+/*
 import com.productivity.wind.Imports.Utils.String.*
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.text.font.*
@@ -9,7 +10,6 @@ import com.productivity.wind.Imports.Utils.*
 
 
 /*
-
 Text(
     text: String,
     modifier: Modifier = Modifier,
@@ -50,3 +50,5 @@ fun LogTxt(
 
     Do(style)
 }
+
+*/
