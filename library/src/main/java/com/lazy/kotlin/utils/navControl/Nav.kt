@@ -1,22 +1,21 @@
-package com.lazy.kotlin.utils.navControl              
+package com.lazy.kotlin.utils.navControl 
 
-/*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
 import androidx.compose.runtime.*
-import android.os.*
-import com.productivity.wind.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import android.os.*
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import androidx.annotation.RequiresApi
 import androidx.navigation.*
-import com.productivity.wind.Imports.Utils.*
 import androidx.navigation.compose.*
+import androidx.annotation.RequiresApi
 
-
+/*
 typealias Nav = NavHostController
 typealias NavBuilder = NavHostController
 
