@@ -1,5 +1,7 @@
 package com.lazy.kotlin.utils.saveData.list
 
+/*
+
 //‼️ISSUES
 //DEAL LATER WITH TYPE CHANGED OR NAME CHANGED in class
 //only handles 3 types (bool, str, int)
@@ -119,6 +121,7 @@ abstract class EasySave {
     }
 }
     
+
     
 
 
@@ -127,3 +130,6 @@ class TestData : EasySave() {
     var name by lazyS("item")
     var enumThing by lazyS(WebAction.Allow)
 }
+
+
+*/
