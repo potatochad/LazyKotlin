@@ -1,16 +1,15 @@
 package com.lazy.kotlin.utils.saveData.list
 
-
-/*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.VarVal.*
-import com.productivity.wind.Imports.Utils.SaveData.*
-import com.productivity.wind.Imports.Utils.String.*
-import com.productivity.wind.Imports.Utils.*
-import com.productivity.wind.Imports.Utils.ToX.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.varval.*
+import com.lazy.kotlin.utils.savedata.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.utils.tox.*
 import android.content.*
 import kotlin.collections.*
 
+/*
 //‼️ Fix the naming, its confusing
 //idItem -> varsId
 //listName -> varsName
