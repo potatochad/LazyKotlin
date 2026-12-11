@@ -1,8 +1,8 @@
 package com.lazy.kotlin.utils.list
 
-/*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.String.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import kotlin.reflect.full.memberProperties
@@ -13,9 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import kotlinx.serialization.*
-import com.productivity.wind.Imports.Utils.*
 
-
+/*
 inline fun <T, R : Comparable<R>> Iterable<T>.max(selector: (T) -> R): R? =
     maxOfOrNull(selector)
 
