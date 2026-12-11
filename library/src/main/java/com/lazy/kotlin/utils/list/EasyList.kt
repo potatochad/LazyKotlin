@@ -1,13 +1,13 @@
 package com.lazy.kotlin.utils.list
 
-/*
-import com.productivity.wind.Imports.Utils.SaveData.*
-import com.productivity.wind.Imports.Utils.String.*
+import com.lazy.kotlin.utils.savedata.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.*
 import kotlin.collections.*
 import androidx.compose.runtime.Composable
-import com.productivity.wind.Imports.Utils.*
 
 
+/*
 abstract class EasyListExtra<T>(
     items: Iterable<T>
 ) : Iterable<T> {
