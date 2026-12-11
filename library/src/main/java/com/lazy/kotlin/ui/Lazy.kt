@@ -2,6 +2,8 @@
 
 package com.lazy.kotlin.ui
 
+import androidx.compose.foundation.*
+
 /*
 import com.productivity.wind.Imports.Utils.SaveData.*
 import com.productivity.wind.Imports.Utils.AppsAndDevice.*
@@ -14,7 +16,6 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.runtime.*
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
-import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
