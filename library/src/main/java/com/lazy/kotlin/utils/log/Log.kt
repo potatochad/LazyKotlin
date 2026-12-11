@@ -2,8 +2,9 @@
 //‼️‼️‼️DONT USE MY OUTSIDE FUNCTIONS‼️‼️
 //‼️DONT ADD AN IMPORTS FOLDER OR FILE HERE (THEY CONFLICT)
 
-package com.productivity.wind.Imports.Utils.Log
+package com.lazy.kotlin.utils.log
 
+/*
 import com.productivity.wind.Bar
 import com.productivity.wind.Imports.Utils.AppsAndDevice.App
 
@@ -123,3 +124,5 @@ class logTimer(val name: String = "") {
         Vlog("${if (name.isEmpty()) "It" else name} took ${ms}ms")
     }
 }
+
+*/
