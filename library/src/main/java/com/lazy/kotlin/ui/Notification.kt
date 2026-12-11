@@ -5,31 +5,35 @@
 
 package com.lazy.kotlin.ui
 
-/*
-import com.productivity.wind.Imports.Utils.SaveData.List.*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.Generic_list.*
-import com.productivity.wind.Imports.Utils.SaveData.*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
-import com.productivity.wind.Imports.Utils.NavControl.*
-import com.productivity.wind.Imports.Utils.ToX.*
-import com.productivity.wind.Imports.Utils.String.*
+import com.lazy.kotlin.utils.savedata.list.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.generic_list.*
+import com.lazy.kotlin.utils.savedata.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.navcontrol.*
+import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.*
+
 import android.annotation.*
-import androidx.annotation.RequiresApi
 import android.app.*
 import android.app.NotificationManager.*
 import android.content.*
 import android.graphics.*
 import android.graphics.drawable.Drawable
 import android.os.*
-import android.os.Handler
 import android.provider.*
 import android.view.*
 import android.widget.*
 import android.support.v4.media.session.*
+import android.content.ComponentName
+import android.net.Uri
+
+import androidx.annotation.RequiresApi
 import androidx.activity.compose.*
-import androidx.compose.animation.*
-import androidx.compose.animation.core.*
+import androidx.animation.*
+import androidx.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.*
@@ -59,11 +63,21 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.*
+
 import androidx.core.app.*
 import androidx.core.app.NotificationCompat.ProgressStyle
 import androidx.core.graphics.drawable.*
 import androidx.lifecycle.*
 import androidx.lifecycle.compose.*
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.session.MediaController
+import androidx.media3.session.MediaSession
+import androidx.media3.session.MediaSessionService
+import androidx.media3.session.SessionToken
+
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.google.accompanist.permissions.*
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
@@ -72,25 +86,16 @@ import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.*
 import com.google.maps.android.compose.*
-import com.productivity.wind.*
-import com.productivity.wind.Imports.*
-import com.productivity.wind.Imports.Utils.*
-import com.productivity.wind.R
+import com.google.common.util.concurrent.MoreExecutors
+import com.google.common.util.concurrent.ListenableFuture
+
 import kotlinx.coroutines.*
 import kotlin.math.*
 import java.util.logging.*
-import androidx.media3.common.MediaItem
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.session.MediaSession
-import androidx.media3.session.MediaSessionService
-import android.content.ComponentName
-import androidx.media3.common.MediaMetadata
-import androidx.media3.session.MediaController
-import androidx.media3.session.SessionToken
-import com.google.common.util.concurrent.MoreExecutors
-import com.google.common.util.concurrent.ListenableFuture
-import android.net.Uri
-import androidx.media3.common.Player
+
+
+
+/*
 
 
 //! ONLY use this for notifications
