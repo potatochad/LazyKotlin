@@ -1,16 +1,15 @@
 @file:Suppress("UNCHECKED_CAST")
 package com.lazy.kotlin.utils.varVal
 
-/*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
-import com.productivity.wind.Imports.Utils.ToX.*
-import com.productivity.wind.Imports.Utils.String.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.*
 import kotlinx.coroutines.*
 import kotlin.collections.*
-import com.productivity.wind.Imports.Utils.*
 
-
+/*
 class VarInfoWorker(val varsStr: Str){
 	private var dumbVars = MapVarInfo()
 	var map = MapVarInfo()
