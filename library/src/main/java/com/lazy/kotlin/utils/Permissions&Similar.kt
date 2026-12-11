@@ -1,8 +1,8 @@
 package com.lazy.kotlin.utils
 
 import com.lazy.kotlin.*
-// import com.productivity.wind.Imports.Utils.Log.*
-// import com.productivity.wind.Imports.Utils.AppsAndDevice.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.appsanddevice.*
 import timber.log.Timber
 import android.app.*
 import androidx.core.app.*
