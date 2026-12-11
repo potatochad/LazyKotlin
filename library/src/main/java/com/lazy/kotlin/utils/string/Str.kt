@@ -1,14 +1,14 @@
 package com.lazy.kotlin.utils.string
 
-/*
+import com.lazy.kotlin.utils.*
 import androidx.compose.ui.unit.*
 import androidx.compose.material3.*
 import kotlin.collections.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.rememberTextMeasurer
-import com.productivity.wind.Imports.Utils.*
 import androidx.compose.ui.text.*
 
+/*
 fun Str.startsWithAny(vararg values: Str) =
     values.any { startsWith(it) }
 
