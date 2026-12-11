@@ -1,5 +1,6 @@
 package com.lazy.kotlin.utils.apps            
 
+/*
 import com.productivity.wind.Imports.Utils.Log.*
 import com.productivity.wind.Imports.Utils.ToX.*
 import android.app.*
@@ -161,3 +162,5 @@ class AppUI : ComponentActivity() {
 
 	
 }
+
+*/
