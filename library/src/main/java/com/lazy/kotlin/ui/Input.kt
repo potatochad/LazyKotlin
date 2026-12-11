@@ -1,5 +1,6 @@
-package com.productivity.wind.Imports.UI_visible
+package com.lazy.kotlin.ui
 
+/*
 import com.productivity.wind.Imports.Utils.String.*
 import com.productivity.wind.Imports.Utils.ToX.*
 import androidx.compose.ui.unit.*
@@ -193,5 +194,5 @@ fun RowScope.LongInput(value: Any?, mod: Mod = Mod, maxLetters: Int = 40, onActi
 }
 
 
-
+*/
 	
