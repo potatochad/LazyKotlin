@@ -1,10 +1,8 @@
 package com.lazy.kotlin.utils.string
 
-
-/*
-
-import com.productivity.wind.Imports.Utils.Generic_list.*
-import com.productivity.wind.Imports.Utils.ToX.*
+import com.lazy.kotlin.utils.generic_list.*
+import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.*
 import androidx.compose.ui.unit.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,9 +12,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.Dp
-import com.productivity.wind.Imports.Utils.*
 
 
+/*
 @Composable
 fun Any.toLines(maxWidthPx: Float): List<UIStr> {
     val measure = rTextMeasurer()
