@@ -1,15 +1,14 @@
 package com.lazy.kotlin.utils.toX
 
-/*
-import com.productivity.wind.Imports.Utils.Generic_list.*
-import com.productivity.wind.Imports.Utils.String.*
+import com.lazy.kotlin.utils.generic_list.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.*
 import android.util.*
 import kotlin.collections.*
 import kotlin.reflect.full.*
-import com.productivity.wind.Imports.Utils.*
 import com.google.android.gms.maps.model.*
 
-
+/*
 fun toStr(it: Any?): Str = when (it) {
     is Str -> it
     is UIStr -> it.text
