@@ -1,5 +1,7 @@
-package com.productivity.wind.Imports.Utils.SaveData.List
+package com.lazy.kotlin.utils.saveData.list
 
+
+/*
 import com.productivity.wind.Imports.Utils.Log.*
 import com.productivity.wind.Imports.Utils.VarVal.*
 import com.productivity.wind.Imports.Utils.SaveData.*
@@ -84,11 +86,5 @@ class ListData(val listName: Str) {
 
 
 
-
-
-
-
-
-
-
+*/
 	
