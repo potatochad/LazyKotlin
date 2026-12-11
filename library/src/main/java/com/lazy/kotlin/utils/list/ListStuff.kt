@@ -1,5 +1,6 @@
-package com.productivity.wind.Imports.Utils.Generic_list
+package com.lazy.kotlin.utils.list
 
+/*
 import com.productivity.wind.Imports.Utils.Log.*
 import com.productivity.wind.Imports.Utils.String.*
 import androidx.compose.runtime.*
@@ -166,3 +167,7 @@ fun <T : Any> KClass<T>.setProp(
 
 val Any.className: Str
     get() = this::class.simpleName ?: "Unknown"
+
+
+
+*/
