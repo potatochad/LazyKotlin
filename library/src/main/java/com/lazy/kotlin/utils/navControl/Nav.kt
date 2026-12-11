@@ -1,5 +1,6 @@
-package com.productivity.wind.Imports.Utils.NavControl              
+package com.lazy.kotlin.utils.navControl              
 
+/*
 import com.productivity.wind.Imports.Utils.AppsAndDevice.*
 import androidx.compose.runtime.*
 import android.os.*
@@ -60,3 +61,5 @@ fun NavGraphBuilder.url(txt: Str, UI: ui_<NavBackStackEntry>) {
 fun NavGraphBuilder.popup(txt: Str, UI: ui_<NavBackStackEntry>) {
     dialog(txt){ UI(it) }
 }
+
+*/
