@@ -1,4 +1,4 @@
-package com.productivity.wind.Imports.Utils.SaveData.List
+package com.lazy.kotlin.utils.saveData.list
 
 
 private val example = """
