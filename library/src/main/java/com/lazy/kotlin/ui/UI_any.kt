@@ -1,5 +1,6 @@
-package com.productivity.wind.Imports.UI_visible
+package com.lazy.kotlin.ui
 
+/*
 import com.productivity.wind.Imports.Utils.AppsAndDevice.*
 import com.productivity.wind.Imports.Utils.ToX.*
 import com.productivity.wind.Imports.Utils.String.*
@@ -840,6 +841,11 @@ private const val MinAlpha = 0.3f
 private const val MaxAlpha = 1f
 
 private const val DragMultiplier = 0.5f
+
+
+
+
+*/
 
 
 
