@@ -1,4 +1,4 @@
-package com.productivity.wind.Imports.Utils.SaveData.List
+package com.lazy.kotlin.utils.saveData.list
 
 //‼️ISSUES
 //DEAL LATER WITH TYPE CHANGED OR NAME CHANGED in class
