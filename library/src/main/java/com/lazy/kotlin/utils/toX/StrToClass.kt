@@ -1,10 +1,9 @@
 package com.lazy.kotlin.utils.toX
 
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
+
 /*
-import com.productivity.wind.*
-import com.productivity.wind.Imports.Utils.*
-
-
 fun StrToClass(type: Str): Class<*>? {
     return when {
         type == "java.lang.String" -> String::class.java
