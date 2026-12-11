@@ -1,18 +1,17 @@
-package com.lazy.kotlin.utils.apps        
+package com.lazy.kotlin.utils.apps    
+
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.*
+import android.app.usage.UsageStatsManager
+import android.app.usage.UsageEvents
+import android.content.*
+import android.content.Intent
+import android.content.pm.*
+import android.graphics.drawable.Drawable
+import kotlin.collections.*
+import java.util.*
 
 /*
-import com.productivity.wind.Imports.Utils.Log.*
-import android.app.usage.UsageStatsManager
-import android.content.*
-import kotlin.collections.*
-import android.content.Intent
-import android.graphics.drawable.Drawable
-import android.content.pm.*
-import java.util.*
-import com.productivity.wind.Imports.Utils.*
-import android.app.usage.UsageEvents
-
-
 fun TodayAppUsage(packageName: Str): Int {
     val end = System.currentTimeMillis()
     val cal = Calendar.getInstance().apply {
