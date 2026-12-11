@@ -1,5 +1,7 @@
-package com.productivity.wind.Imports.Utils.SaveData
+package com.lazy.kotlin.utils.saveData
 
+
+/*
 import com.productivity.wind.Imports.Utils.Log.*
 import com.productivity.wind.Imports.Utils.AppsAndDevice.*
 import androidx.compose.runtime.*
@@ -106,3 +108,6 @@ fun Restore(show: mStateBool) {
         }
     }
 }
+
+
+*/
