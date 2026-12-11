@@ -1,19 +1,18 @@
 package com.lazy.kotlin.utils.saveData
 
-
-/*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.*
 import androidx.compose.runtime.*
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import com.productivity.wind.*
 import kotlin.collections.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import com.productivity.wind.Imports.Utils.*
 
 
+/*
 fun encrypt(text: Str, key: Int) = text.map { (it.code + key).toChar() }.joinToString("")           
 fun decrypt(text: Str, key: Int) = text.map { (it.code - key).toChar() }.joinToString("")
 
