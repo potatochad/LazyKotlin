@@ -1,33 +1,33 @@
 package com.lazy.kotlin
 
-
-/*
-import com.productivity.wind.Imports.Utils.SaveData.List.*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.SaveData.*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
-import com.productivity.wind.Imports.Utils.NavControl.*
-import com.productivity.wind.Screens.Settings.*
-import com.productivity.wind.Imports.Utils.ToX.*
-import com.productivity.wind.Screens.*
+import com.lazy.kotlin.utils.savedata.list.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.savedata.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.navcontrol.*
+import com.lazy.kotlin.screens.settings.*
+import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.screens.*
+import com.lazy.kotlin.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui_visible.*
+import com.lazy.kotlin.screens.task.*
+import com.lazy.kotlin.screens.settings.logscreen.*
 import android.os.Build
+import android.content.Intent
 import androidx.annotation.RequiresApi
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import com.productivity.wind.Imports.*
-import com.productivity.wind.Imports.Utils.*
-import kotlinx.serialization.*
 import androidx.compose.foundation.text.selection.*
-import com.google.android.gms.location.*
-import com.productivity.wind.Imports.UI_visible.*
-import com.productivity.wind.Screens.Task.*
-import com.google.maps.android.compose.*
-import android.content.Intent
-import androidx.navigation.NavGraphBuilder
-import com.productivity.wind.Screens.Settings.LogScreen.*
 import androidx.compose.ui.graphics.Color
+import androidx.navigation.NavGraphBuilder
+import kotlinx.serialization.*
+import com.google.android.gms.location.*
+import com.google.maps.android.compose.*
 import kotlinx.coroutines.delay
 
+
+/*
 
 /*! NEVER move bar and lists to another FOLDER, or other file
 aka....got some functions in datatools, that though a bit tantrum...
