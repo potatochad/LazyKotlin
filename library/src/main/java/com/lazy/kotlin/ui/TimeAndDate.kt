@@ -1,9 +1,8 @@
 package com.lazy.kotlin.ui
 
-
-/*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.ToX.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.*
@@ -13,9 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import java.time.*
-import com.productivity.wind.Imports.Utils.*
 import androidx.compose.ui.graphics.*
 
+
+/*
 
 
 /**
