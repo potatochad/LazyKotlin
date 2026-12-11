@@ -1,7 +1,5 @@
 package com.lazy.kotlin.utils.saveData.list
 
-/*
-
 //‼️ISSUES
 //DEAL LATER WITH TYPE CHANGED OR NAME CHANGED in class
 //only handles 3 types (bool, str, int)
@@ -10,17 +8,18 @@ package com.lazy.kotlin.utils.saveData.list
 //It doesnt handle Delete or clear (saved doesnt change)
 // CustomAlertList may habe way more inputs that needs do (like onAdd  but you know others)
 //Doesnt save in order (of like index, completly ignores that), it doesnt onBuild in orderrr. not 1,2,3 indexes, but 5,1,3
-import com.productivity.wind.Imports.Utils.VarVal.*
-import com.productivity.wind.Imports.Utils.SaveData.*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.Generic_list.*
-import com.productivity.wind.Imports.Utils.*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
+import com.lazy.kotlin.utils.varval.*
+import com.lazy.kotlin.utils.savedata.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.generic_list.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.*
 import androidx.compose.runtime.*
-import com.productivity.wind.*
 import kotlin.collections.*
 
 
+/*
 fun < T : EasySave> TrackList(
     createItem: () -> T,
     defaultItems: List<T> = emptyList()
