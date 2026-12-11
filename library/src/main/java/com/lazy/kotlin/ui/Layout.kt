@@ -1,7 +1,8 @@
 //stuff that moves stuff into place
 
-package com.productivity.wind.Imports.UI_visible
+package com.lazy.kotlin.ui
 
+/*
 import com.productivity.wind.Imports.Utils.SaveData.*
 import com.productivity.wind.Imports.Utils.AppsAndDevice.*
 import com.productivity.wind.Imports.Utils.NavControl.*
@@ -95,3 +96,6 @@ fun RowScope.Weight(ui: uiRow){
 		ui()
 	}
 }
+
+
+*/
