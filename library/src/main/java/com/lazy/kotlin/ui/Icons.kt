@@ -3,22 +3,22 @@
 package com.lazy.kotlin.ui
 
 import androidx.compose.foundation.*
-
-/*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
-import com.productivity.wind.Imports.Utils.ToX.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.R
+import androidx.compose.foundation.background
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import kotlinx.coroutines.*
-import androidx.compose.foundation.background
-import com.productivity.wind.Imports.Utils.*
 import androidx.compose.ui.res.*
-import com.productivity.wind.R
+import kotlinx.coroutines.*
 
+
+/*
 
 typealias icon = ImageVector
 
