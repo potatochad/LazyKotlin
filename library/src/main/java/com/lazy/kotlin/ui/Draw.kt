@@ -1,5 +1,6 @@
-package com.productivity.wind.Imports.UI_visible
+package com.lazy.kotlin.ui
 
+/*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.*
@@ -118,3 +119,6 @@ fun drawSlider(
         )
     }
 }
+
+
+*/
