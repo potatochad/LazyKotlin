@@ -3,13 +3,14 @@
 package com.lazy.kotlin.ui
 
 import androidx.compose.foundation.*
+import com.lazy.kotlin.utils.savedata.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.navcontrol.*
+import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.*
 
-/*
-import com.productivity.wind.Imports.Utils.SaveData.*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
-import com.productivity.wind.Imports.Utils.NavControl.*
-import com.productivity.wind.Imports.Utils.ToX.*
-import com.productivity.wind.Imports.Utils.String.*
 import androidx.compose.ui.draw.*
 import androidx.compose.material3.*
 import androidx.compose.ui.graphics.*
@@ -37,10 +38,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
-import com.productivity.wind.*
 import androidx.compose.foundation.gestures.*
 import androidx.compose.ui.input.pointer.*
-import com.productivity.wind.Imports.Utils.*
 import androidx.activity.compose.*
 import com.google.android.gms.maps.model.*
 import com.google.maps.android.compose.*
@@ -48,8 +47,7 @@ import kotlin.math.*
 import androidx.compose.ui.zIndex
 
 
-
-
+/*
 @Composable
 fun LazyTheme(content: ui) {
     val appColorScheme = darkColorScheme(
