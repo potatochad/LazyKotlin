@@ -1,5 +1,6 @@
-package com.productivity.wind.Imports.Utils.SaveData
+package com.lazy.kotlin.utils.saveData
 
+/*
 import com.productivity.wind.Imports.Utils.VarVal.*
 import com.productivity.wind.Imports.Utils.Log.*
 import com.productivity.wind.Imports.Utils.Generic_list.*
@@ -251,4 +252,6 @@ class synch<T>(initial: T, var onChange: (T) -> Unit) : ReadWriteProperty<Any?, 
     }
 }
 
+
+*/
     
