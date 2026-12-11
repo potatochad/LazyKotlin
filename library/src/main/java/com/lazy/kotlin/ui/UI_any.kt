@@ -1,10 +1,9 @@
 package com.lazy.kotlin.ui
 
-/*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
-import com.productivity.wind.Imports.Utils.ToX.*
-import com.productivity.wind.Imports.Utils.String.*
-import com.productivity.wind.Imports.Utils.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.*
 import androidx.compose.ui.unit.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -19,7 +18,7 @@ import android.graphics.drawable.Drawable
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.drawscope.*
 
-
+/*
 @Composable 
 fun RuleCard(
     txt: Str,
