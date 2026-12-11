@@ -1,9 +1,10 @@
 package com.lazy.kotlin.utils.toX
 
-/*
+import com.lazy.kotlin.utils.*
 import kotlin.collections.*
-import com.productivity.wind.Imports.Utils.*
 
+
+/*
 fun Str.toEnumOrNull(clazz: Class<*>): Any? =
     clazz.enumConstants?.firstOrNull { (it as Enum<*>).name == this }
 
