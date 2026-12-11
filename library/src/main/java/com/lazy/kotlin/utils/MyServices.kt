@@ -1,29 +1,29 @@
 package com.lazy.kotlin.utils
 
-/*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
-import com.productivity.wind.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.ui_visible.*
+import com.lazy.kotlin.*
 import android.app.*
-import androidx.core.app.*
 import android.os.*
 import android.content.*
+import android.content.Intent
+import android.content.ComponentName
+import androidx.core.app.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import android.content.Intent
-import com.productivity.wind.Imports.Utils.*
-import com.productivity.wind.Imports.UI_visible.*
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
-import android.content.ComponentName
-import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.MoreExecutors
 
+/*
 /*
 fun testBackgroundAudio() {
     val media = MediaNotification()
