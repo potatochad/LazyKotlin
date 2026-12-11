@@ -1,22 +1,20 @@
-package com.lazy.kotlin.utils            
+package com.lazy.kotlin.utils      
 
-/*
-import com.productivity.wind.Imports.Utils.Log.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.*
 import android.os.*
 import android.content.*
-import androidx.compose.foundation.layout.*
-import androidx.compose.ui.platform.*
-import kotlin.collections.*
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.Dp
 import android.content.Intent
-import com.productivity.wind.Imports.Utils.*
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.provider.Settings
+import androidx.compose.foundation.layout.*
+import androidx.compose.ui.platform.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.Dp
+import kotlin.collections.*
 
-
-
+/*
 @Composable
 fun StatusBarHeight(): Int {
     val insets = WindowInsets.statusBars.asPaddingValues()
