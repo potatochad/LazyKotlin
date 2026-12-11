@@ -1,5 +1,6 @@
-package com.productivity.wind.Imports.Utils.AppsAndDevice
+package com.lazy.kotlin.utils
 
+/*
 import com.productivity.wind.Imports.Utils.Log.*
 import com.productivity.wind.Imports.Utils.AppsAndDevice.*
 import android.app.*
@@ -21,3 +22,6 @@ class BootReceiver : BroadcastReceiver() {
         }
 	}
 }
+
+
+*/
