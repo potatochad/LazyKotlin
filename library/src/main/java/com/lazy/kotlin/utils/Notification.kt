@@ -4,20 +4,17 @@
 
 package com.lazy.kotlin.utils
 
-/*
-import com.productivity.wind.*
-import com.productivity.wind.Imports.*
-import com.productivity.wind.Imports.Utils.*
-import com.productivity.wind.Imports.UI_visible.*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
-import com.productivity.wind.Imports.Utils.Generic_list.*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.NavControl.*
-import com.productivity.wind.Imports.Utils.SaveData.*
-import com.productivity.wind.Imports.Utils.SaveData.List.*
-import com.productivity.wind.Imports.Utils.String.*
-import com.productivity.wind.Imports.Utils.ToX.*
-*/
+import com.lazy.kotlin.*
+import com.lazy.kotlin.ui_visible.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.generic_list.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.navcontrol.*
+import com.lazy.kotlin.utils.savedata.*
+import com.lazy.kotlin.utils.savedata.list.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.tox.*
 import android.annotation.*
 import android.app.*
 import android.content.*
