@@ -2,7 +2,7 @@
 //‼️‼️‼️DONT USE MY OUTSIDE FUNCTIONS‼️‼️
 //‼️NO RENAMES
 
-package com.productivity.wind.Imports.Utils.Log
+package com.lazy.kotlin.utils.log
 
 import android.content.*
 import android.util.*
