@@ -4,9 +4,8 @@
 
 package com.lazy.kotlin.utils.log
 
-/*
-import com.productivity.wind.Bar
-import com.productivity.wind.Imports.Utils.AppsAndDevice.App
+import com.lazy.kotlin.Bar
+import com.lazy.kotlin.utils.appsanddevice.App
 
 import android.os.*
 import android.util.*
@@ -16,6 +15,7 @@ import java.io.File
 import java.io.InputStreamReader
 
 
+/*
 fun Any?.vlog(x: String) = Vlog("$x: [ $this ]", 800)
 fun Any?.blog(x: String) = log("$x: [ $this ]", 800)
 
