@@ -1,5 +1,6 @@
-package com.productivity.wind.Imports.Utils.AppsAndDevice            
+package com.lazy.kotlin.utils.apps        
 
+/*
 import com.productivity.wind.Imports.Utils.Log.*
 import android.app.usage.UsageStatsManager
 import android.content.*
@@ -101,3 +102,5 @@ fun AppIcon(packageName: Str?): Drawable? {
         App.getDrawable(android.R.drawable.sym_def_app_icon)
     }
 }
+
+*/
