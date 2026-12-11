@@ -1,11 +1,8 @@
 package com.lazy.kotlin.utils.toX 
 
-/*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
-import com.productivity.wind.Imports.Utils.String.*
-*/
-
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.string.*
 import androidx.compose.ui.unit.*
 import android.util.*
 import androidx.compose.ui.graphics.Color
