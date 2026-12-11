@@ -1,5 +1,6 @@
-package com.productivity.wind.Imports.Utils.AppsAndDevice            
+package com.lazy.kotlin.utils            
 
+/*
 import com.productivity.wind.Imports.Utils.Log.*
 import android.os.*
 import android.content.*
@@ -138,3 +139,6 @@ fun DeviceGray(amount: Float) {
         log("Write secure settings permission: false")
     }
 }
+
+
+*/
