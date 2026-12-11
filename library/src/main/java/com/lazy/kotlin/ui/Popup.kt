@@ -3,11 +3,10 @@
 package com.lazy.kotlin.ui
 
 import androidx.compose.foundation.*
-
-/*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
-import com.productivity.wind.Imports.Utils.NavControl.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.navcontrol.*
+import com.lazy.kotlin.utils.*
 import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.graphics.Color
@@ -16,11 +15,11 @@ import androidx.compose.foundation.background
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.gestures.*
 import androidx.compose.ui.input.pointer.*
-import com.productivity.wind.Imports.Utils.*
 import android.content.*
 import android.provider.*
 
 
+/*
 @Composable
 fun DarkBackground(onDismiss: Do = {}){
 	Popup(
