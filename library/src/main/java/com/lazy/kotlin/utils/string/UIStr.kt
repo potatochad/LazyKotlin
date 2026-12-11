@@ -1,8 +1,7 @@
 package com.lazy.kotlin.utils.string
 
-
-/*
-import com.productivity.wind.Imports.Utils.ToX.*
+import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.*
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.*
@@ -11,15 +10,13 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.text.style.*
-import com.productivity.wind.Imports.Utils.*
 import androidx.compose.ui.text.*
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.DrawStyle
 import androidx.compose.ui.text.intl.LocaleList
 
-
-
+/*
 typealias UIStr = AnnotatedString
 typealias UIStrBuilder = AnnotatedString.Builder
 typealias StrStyle = SpanStyle
