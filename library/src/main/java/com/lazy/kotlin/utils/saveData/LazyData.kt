@@ -1,27 +1,29 @@
 package com.lazy.kotlin.utils.saveData
 
-/*
-import com.productivity.wind.Imports.Utils.VarVal.*
-import com.productivity.wind.Imports.Utils.Log.*
-import com.productivity.wind.Imports.Utils.Generic_list.*
-import com.productivity.wind.Imports.Utils.AppsAndDevice.*
-import com.productivity.wind.Imports.Utils.String.*
+import com.lazy.kotlin.utils.varval.*
+import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.generic_list.*
+import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.string.*
+import com.lazy.kotlin.utils.*
+import com.lazy.kotlin.*
+
 import androidx.compose.runtime.*
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.getValue
 import android.os.*
 import android.content.*
-import androidx.compose.runtime.snapshots.SnapshotStateList
 import kotlin.reflect.*
 import java.util.UUID
 import kotlin.collections.*
-import androidx.compose.runtime.getValue
 import androidx.annotation.RequiresApi
 import kotlinx.serialization.*
 import kotlinx.serialization.json.*
-import com.productivity.wind.Imports.Utils.*
 import kotlinx.coroutines.flow.*
 import kotlin.properties.*
 import org.json.JSONObject
 
+/*
 fun Id() = UUID.randomUUID().toString()
 
 //basic data (‼️Dont change storage location)
