@@ -1,5 +1,6 @@
-package com.productivity.wind.Imports.Utils.AppsAndDevice
+package com.lazy.kotlin.utils
 
+/*
 import com.productivity.wind.Imports.Utils.Log.*
 import com.productivity.wind.Imports.Utils.AppsAndDevice.*
 import com.productivity.wind.*
@@ -100,3 +101,6 @@ class BackgroundService : Service() {
 
     override fun onBind(intent: Intent?) = null
 }
+
+
+*/
