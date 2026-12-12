@@ -1,4 +1,4 @@
-package com.lazy.kotlin.utils.toX
+package com.lazy.kotlin.utils.classes
 
 import com.lazy.kotlin.utils.list.*
 import com.lazy.kotlin.utils.string.*
