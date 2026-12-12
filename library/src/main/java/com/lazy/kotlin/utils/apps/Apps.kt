@@ -11,7 +11,8 @@ import android.graphics.drawable.Drawable
 import kotlin.collections.*
 import java.util.*
 
-/*
+
+
 fun TodayAppUsage(packageName: Str): Int {
     val end = System.currentTimeMillis()
     val cal = Calendar.getInstance().apply {
@@ -102,4 +103,3 @@ fun AppIcon(packageName: Str?): Drawable? {
     }
 }
 
-*/
