@@ -23,6 +23,12 @@ import com.google.maps.android.compose.*
 import kotlinx.coroutines.delay
 
 
+//!! Global var that shouldnt be saved
+var defaultScreen by mState("Main")
+val pkgMyApp = "com.productivity.wind"
+var SettingsItemCardColor = Color(0xFF121212)
+
+
 /*
 
 /*! NEVER move bar and lists to another FOLDER, or other file
@@ -30,25 +36,9 @@ aka....got some functions in datatools, that though a bit tantrum...
 yea....i cant figure out how fix it or rewire it...(kinda lazy--i made it long ago dont remember what did)
 */
 
+//Called onNewDay
 fun newDay() {  
-     Bar.apps.each{
-          Bar.apps.edit(it){
-				done = no
-          }
-     }
-	 Bar.copyTsk.each{
-		 it.edit {
-			 doneTimes = 0 
-			 input = ""
-		 }
-	 }
-	 Bar.doTsk.each{
-		 it.edit {
-			 didTime = 0
-		 }
-	 }
-
-
+     
 }
 
 //!! Global var that shouldnt be saved
