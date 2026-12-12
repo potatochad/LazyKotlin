@@ -1,4 +1,4 @@
-package com.lazy.kotlin.utils.saveData.list
+package com.lazy.kotlin.utils.save.list
 
 //‼️ISSUES
 //DEAL LATER WITH TYPE CHANGED OR NAME CHANGED in class
@@ -8,12 +8,12 @@ package com.lazy.kotlin.utils.saveData.list
 //It doesnt handle Delete or clear (saved doesnt change)
 // CustomAlertList may habe way more inputs that needs do (like onAdd  but you know others)
 //Doesnt save in order (of like index, completly ignores that), it doesnt onBuild in orderrr. not 1,2,3 indexes, but 5,1,3
-import com.lazy.kotlin.utils.varval.*
-import com.lazy.kotlin.utils.savedata.*
+import com.lazy.kotlin.utils.vars.*
+import com.lazy.kotlin.utils.save.*
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.generic_list.*
+import com.lazy.kotlin.utils.list.*
 import com.lazy.kotlin.utils.*
-import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.apps.*
 import com.lazy.kotlin.*
 import androidx.compose.runtime.*
 import kotlin.collections.*
