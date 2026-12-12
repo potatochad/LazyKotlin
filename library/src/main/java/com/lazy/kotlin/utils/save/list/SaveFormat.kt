@@ -1,4 +1,4 @@
-package com.lazy.kotlin.utils.saveData.list
+package com.lazy.kotlin.utils.save.list
 
 
 private val example = """
