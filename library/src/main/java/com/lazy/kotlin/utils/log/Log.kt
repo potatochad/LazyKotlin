@@ -4,9 +4,8 @@
 
 package com.lazy.kotlin.utils.log
 
-// import com.lazy.kotlin.Bar
-// import com.lazy.kotlin.App
-
+import com.lazy.kotlin.Bar
+import com.lazy.kotlin.App
 import android.os.*
 import android.util.*
 import android.widget.Toast
@@ -15,9 +14,13 @@ import java.io.File
 import java.io.InputStreamReader
 
 
-/*
+
 fun Any?.vlog(x: String) = Vlog("$x: [ $this ]", 800)
 fun Any?.blog(x: String) = log("$x: [ $this ]", 800)
+
+
+
+/*
 
 //‼️DONT use any lateinit vars here
 fun log(message: String, int: Int = 800) {
