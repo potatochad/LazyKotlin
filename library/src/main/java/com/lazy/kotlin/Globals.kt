@@ -177,6 +177,49 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
 }
 */
 
+/*
+class AppUI : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+		WindowCompat.enableEdgeToEdge(window)
+		
+		AppActivity.it = this
+		App = this.applicationContext
+		appScope = lifecycleScope
+		appNonUIScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+		
+		permission = registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { granted ->
+            log("permission granted?: $granted")
+		}
+		
+		HandleIntent(intent)
+		
+		AppStart_beforeUI()
+		
+
+        setContent { 
+			AppDensity = LocalDensity.current.density
+			scope = rememberCoroutineScope()
+
+			AppNav = rememberNavController()
+			AppH = LocalConfiguration.current.screenHeightDp.dp
+			AppW = LocalConfiguration.current.screenWidthDp.dp
+			AppLazyH = AppH - Device.bottomBarHeight()
+
+			Bar.userLocation = toLatLng(Bar.userLatLng)
+			
+			BottomAppBarPadding{
+				AppContent()
+			}
+			
+        }
+    }
+}
+*/
+
 
 
 
