@@ -1,6 +1,6 @@
 package com.lazy.kotlin.utils
 
-import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.classes.*
 import androidx.compose.runtime.*
 import com.lazy.kotlin.*
 import androidx.compose.runtime.Composable
