@@ -43,25 +43,7 @@ enum class WindErrors {
 
 /*
 
-class TheApp : Application() {
-    override fun onCreate() {
-        super.onCreate()
-        App = this
-		appWorker = OneWorker()
 
-		try {
-			AppCrash.printLastCrash(this)
-			AppCrash.install(this)
-		} catch(e: Exception){
-			Vlog("Logs crashed: ${e.message}")
-		}
-    }
-}
-
-
-
-
-	
 class AppUI : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
