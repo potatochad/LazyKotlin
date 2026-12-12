@@ -4,8 +4,8 @@ package com.lazy.kotlin.ui
 
 import androidx.compose.foundation.*
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.appsanddevice.*
-import com.lazy.kotlin.utils.navcontrol.*
+import com.lazy.kotlin.utils.apps.*
+import com.lazy.kotlin.utils.navigation.*
 import com.lazy.kotlin.utils.*
 import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.*
