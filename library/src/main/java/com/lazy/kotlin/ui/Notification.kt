@@ -32,8 +32,6 @@ import android.net.Uri
 
 import androidx.annotation.RequiresApi
 import androidx.activity.compose.*
-import androidx.animation.*
-import androidx.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.*
