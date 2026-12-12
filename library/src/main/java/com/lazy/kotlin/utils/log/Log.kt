@@ -18,10 +18,6 @@ import java.io.InputStreamReader
 fun Any?.vlog(x: String) = Vlog("$x: [ $this ]", 800)
 fun Any?.blog(x: String) = log("$x: [ $this ]", 800)
 
-
-
-/*
-
 //‼️DONT use any lateinit vars here
 fun log(message: String, int: Int = 800) {
     var msg = message.replace("\n", " | ").take(int)
@@ -71,6 +67,8 @@ fun VlogOne(
 }
 
 
+
+/*
 fun getMyAppLogs() {
 	val main = Handler(Looper.getMainLooper())
 
