@@ -3,10 +3,10 @@
 package com.lazy.kotlin.ui
 
 import androidx.compose.foundation.*
-import com.lazy.kotlin.utils.savedata.*
-import com.lazy.kotlin.utils.appsanddevice.*
-import com.lazy.kotlin.utils.navcontrol.*
-import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.data.*
+import com.lazy.kotlin.utils.apps.*
+import com.lazy.kotlin.utils.navigation.*
+import com.lazy.kotlin.utils.classes.*
 import com.lazy.kotlin.utils.string.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.*
