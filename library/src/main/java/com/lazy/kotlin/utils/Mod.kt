@@ -1,6 +1,6 @@
 package com.lazy.kotlin.utils
 
-import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.classes.*
 import androidx.compose.ui.unit.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -15,7 +15,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.*
 import androidx.compose.foundation.gestures.*
 import androidx.compose.ui.input.pointer.*
-import com.lazy.kotlin.utils.toX.*
 
 
 
