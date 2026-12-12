@@ -3,8 +3,8 @@
 package com.lazy.kotlin.ui
 
 import androidx.compose.foundation.*
-import com.lazy.kotlin.utils.appsanddevice.*
-import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.apps.*
+import com.lazy.kotlin.utils.classes.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.R
 import androidx.compose.foundation.background
