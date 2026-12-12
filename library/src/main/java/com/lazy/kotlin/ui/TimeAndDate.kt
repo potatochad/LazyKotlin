@@ -1,7 +1,7 @@
 package com.lazy.kotlin.ui
 
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.classes.*
 import com.lazy.kotlin.utils.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
