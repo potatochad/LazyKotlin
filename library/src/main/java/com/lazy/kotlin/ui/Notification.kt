@@ -7,7 +7,7 @@ package com.lazy.kotlin.ui
 
 import com.lazy.kotlin.utils.data.list.*
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.generic_list.*
+import com.lazy.kotlin.utils.list.*
 import com.lazy.kotlin.utils.data.*
 import com.lazy.kotlin.utils.apps.*
 import com.lazy.kotlin.utils.navigation.*
