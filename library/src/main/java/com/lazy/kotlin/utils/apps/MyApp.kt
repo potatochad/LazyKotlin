@@ -42,8 +42,6 @@ enum class WindErrors {
 
 
 /*
-
-
 class AppUI : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -80,17 +78,10 @@ class AppUI : ComponentActivity() {
 			BottomAppBarPadding{
 				AppContent()
 			}
-
-			
 			
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        OnResume()
-    }
-	
 	override fun onDestroy() {
 		super.onDestroy()
 
