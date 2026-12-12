@@ -29,25 +29,17 @@ val pkgMyApp = "com.productivity.wind"
 var SettingsItemCardColor = Color(0xFF121212)
 
 
-/*
+//Called on New Day
+fun newDay() {  
+	
+}
 
 /*! NEVER move bar and lists to another FOLDER, or other file
 aka....got some functions in datatools, that though a bit tantrum...
 yea....i cant figure out how fix it or rewire it...(kinda lazy--i made it long ago dont remember what did)
 */
-
-//Called onNewDay
-fun newDay() {  
-     
-}
-
-//!! Global var that shouldnt be saved
-var defaultScreen by mState("Main")
-val pkgMyApp = "com.productivity.wind"
-var SettingsItemCardColor = Color(0xFF121212)
-
-
 object Bar {
+    /*
 	val items by TrackList(
 		::TestData,
 		listOf(TestData())
@@ -56,7 +48,7 @@ object Bar {
     var funTime by s(0)
     var Dpoints by s(0)
 
-	
+
 	var appCrashed by s(no)
 	var lastDate by s("")
 	var leftApp by s(no)
@@ -91,7 +83,13 @@ object Bar {
 	var webWord = sList<WebWord>("WebWord", listOf("anime", "youtube.com", "facebook.com", "instagram.com", "x.com", "tiktok.com").map { WebWord(word = it) })
 
 	var waits = sList<Waits>("waits")
+	*/
 }
+
+
+
+
+/*
 
 @Serializable
 data class CopyTsk(
