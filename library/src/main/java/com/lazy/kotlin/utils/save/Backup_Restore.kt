@@ -1,7 +1,7 @@
-package com.lazy.kotlin.utils.saveData
+package com.lazy.kotlin.utils.save
 
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.apps.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.*
 import androidx.compose.runtime.*
