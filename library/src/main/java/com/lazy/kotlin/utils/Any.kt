@@ -1,8 +1,8 @@
 package com.lazy.kotlin.utils
 
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.appsanddevice.*
-import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.apps.*
+import com.lazy.kotlin.utils.classes.*
 import java.time.*
 import androidx.core.net.toUri
 import java.time.format.*
