@@ -2,7 +2,7 @@
 
 package com.lazy.kotlin.utils
 
-import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.classes.*
 import com.lazy.kotlin.utils.string.*
 import androidx.compose.ui.text.input.*
 import androidx.compose.runtime.*
