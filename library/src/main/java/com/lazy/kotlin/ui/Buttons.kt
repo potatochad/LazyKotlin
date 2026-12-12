@@ -1,7 +1,7 @@
 package com.lazy.kotlin.ui
 
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.navcontrol.*
+import com.lazy.kotlin.utils.navigation.*
 import com.lazy.kotlin.utils.string.*
 import com.lazy.kotlin.utils.*
 import androidx.compose.ui.draw.*
