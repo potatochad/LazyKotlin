@@ -4,8 +4,8 @@
 
 package com.lazy.kotlin.utils.log
 
-import com.lazy.kotlin.Bar
-import com.lazy.kotlin.App
+// import com.lazy.kotlin.Bar
+// import com.lazy.kotlin.App
 
 import android.os.*
 import android.util.*
