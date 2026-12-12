@@ -44,11 +44,7 @@ object Bar {
 		::TestData,
 		listOf(TestData())
 	)
-	//BASIC
-    var funTime by s(0)
-    var Dpoints by s(0)
-
-
+	
 	var appCrashed by s(no)
 	var lastDate by s("")
 	var leftApp by s(no)
@@ -57,25 +53,12 @@ object Bar {
 	var logs = sList<Str>("logs")
 	
 	var Url by s("https://google.com")
-	
-
-	//LOCATION
-	var userLatLng by s("51.5074,-0.1278")
-	var userLocation by synch(toLatLng(userLatLng)) {
-		userLatLng = toStr(it)
-	}
-	var savedMapType by s(MapType.NORMAL.name)
-	var privacyLocation by s(no)
-	var privacyGeo = sList<GeoCircle>("privacyGeo")
-
 
     
     //ACHIEVEMENTS
     var LettersTyped by s(0)
 	
-
 	// LISTS
-	
     var copyTsk = sList<CopyTsk>("copyTsk")
 	var apps = sList<AppTsk>("apps")
 	var doTsk = sList<DoTsk>("doTsk")
