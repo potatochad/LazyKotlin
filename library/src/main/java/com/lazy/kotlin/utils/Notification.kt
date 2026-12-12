@@ -5,16 +5,16 @@
 package com.lazy.kotlin.utils
 
 import com.lazy.kotlin.*
-import com.lazy.kotlin.ui_visible.*
+import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.*
-import com.lazy.kotlin.utils.appsanddevice.*
-import com.lazy.kotlin.utils.generic_list.*
+import com.lazy.kotlin.utils.apps.*
+import com.lazy.kotlin.utils.list.*
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.navcontrol.*
-import com.lazy.kotlin.utils.savedata.*
-import com.lazy.kotlin.utils.savedata.list.*
+import com.lazy.kotlin.utils.navigation.*
+import com.lazy.kotlin.utils.save.*
+import com.lazy.kotlin.utils.save.list.*
 import com.lazy.kotlin.utils.string.*
-import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.classes.*
 import android.annotation.*
 import android.app.*
 import android.content.*
