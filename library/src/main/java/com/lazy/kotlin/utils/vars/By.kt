@@ -1,4 +1,4 @@
-package com.lazy.kotlin.utils.varVal
+package com.lazy.kotlin.utils.vars
 
 import androidx.compose.runtime.*
 import kotlin.collections.*
