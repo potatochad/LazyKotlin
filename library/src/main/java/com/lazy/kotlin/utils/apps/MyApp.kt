@@ -43,17 +43,6 @@ enum class WindErrors {
 
 /*
 
-
-//compose scope (lives as long as compose: not recommended)
-lateinit var scope: CoroutineScope
-
-//app scope (default)
-lateinit var appScope: CoroutineScope
-
-lateinit var appNonUIScope: CoroutineScope
-lateinit var appWorker: OneWorker
-
-
 class TheApp : Application() {
     override fun onCreate() {
         super.onCreate()
