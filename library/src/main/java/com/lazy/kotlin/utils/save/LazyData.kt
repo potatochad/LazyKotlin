@@ -1,9 +1,9 @@
-package com.lazy.kotlin.utils.saveData
+package com.lazy.kotlin.utils.save
 
-import com.lazy.kotlin.utils.varval.*
+import com.lazy.kotlin.utils.vars.*
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.generic_list.*
-import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.list.*
+import com.lazy.kotlin.utils.apps.*
 import com.lazy.kotlin.utils.string.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.*
