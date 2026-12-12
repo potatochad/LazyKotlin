@@ -1,4 +1,4 @@
-package com.lazy.kotlin.utils.toX
+package com.lazy.kotlin.utils.classes
 
 import com.lazy.kotlin.utils.*
 import kotlin.collections.*
