@@ -4,7 +4,6 @@ import com.lazy.kotlin.ui.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.R
 import com.lazy.kotlin.*
-import com.lazy.kotlin.screens.*
 import com.lazy.kotlin.utils.save.list.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.utils.list.*
