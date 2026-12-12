@@ -1,6 +1,6 @@
-package com.lazy.kotlin.utils.navControl 
+package com.lazy.kotlin.utils.navigation 
 
-import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.apps.*
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.*
 import androidx.compose.runtime.*
