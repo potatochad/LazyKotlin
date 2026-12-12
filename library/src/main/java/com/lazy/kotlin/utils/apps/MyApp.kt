@@ -1,5 +1,6 @@
 package com.lazy.kotlin.utils.apps   
 
+import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.utils.classes.*
 import com.lazy.kotlin.utils.*
