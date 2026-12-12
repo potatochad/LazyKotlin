@@ -5,7 +5,7 @@
 package com.lazy.kotlin.utils.log
 
 import com.lazy.kotlin.Bar
-import com.lazy.kotlin.utils.appsanddevice.App
+import com.lazy.kotlin.utils.apps.App
 
 import android.os.*
 import android.util.*
