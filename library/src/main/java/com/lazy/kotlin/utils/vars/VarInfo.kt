@@ -1,9 +1,9 @@
 @file:Suppress("UNCHECKED_CAST")
-package com.lazy.kotlin.utils.varVal
+package com.lazy.kotlin.utils.vars
 
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.appsanddevice.*
-import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.apps.*
+import com.lazy.kotlin.utils.classes.*
 import com.lazy.kotlin.utils.string.*
 import com.lazy.kotlin.utils.*
 import kotlinx.coroutines.*
