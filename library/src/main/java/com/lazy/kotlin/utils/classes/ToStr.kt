@@ -1,6 +1,6 @@
 package com.lazy.kotlin.utils.toX
 
-import com.lazy.kotlin.utils.generic_list.*
+import com.lazy.kotlin.utils.list.*
 import com.lazy.kotlin.utils.string.*
 import com.lazy.kotlin.utils.*
 import android.util.*
