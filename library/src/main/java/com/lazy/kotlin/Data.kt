@@ -138,6 +138,7 @@ enum class WebAction {
 	BlotImages,
 	BlotVideos,
 }
+
 @Serializable
 enum class WebType {
     Url,
@@ -145,15 +146,6 @@ enum class WebType {
 	KeyWord,
 }
 
-@Serializable
-data class WebWord(
-    val id: Str = Id(),
-	var word: Str = "",
-	var schedule: Schedule = Schedule(),
-	var locked: Bool = no,
-	var type: WebType = WebType.Url,
-	var action: WebAction = WebAction.Block,
-)
 //top saves, end does not
 @Serializable
 data class GeoCircle(
@@ -222,6 +214,7 @@ fun AppContent() {
 
 
 fun HandleIntent(intent: Intent){
+    /*
 	val uri = intent.data ?: return
 	
 	if (uri.scheme == "wind") {
@@ -231,19 +224,22 @@ fun HandleIntent(intent: Intent){
 			}
 		}
 	}
+	*/
 }
 
 
 @RequiresApi(Build.VERSION_CODES.O)
 fun AppStart_beforeUI() {
+    /*
 	//ignore, must be
 	NotificationChannel() 
+
+	*/
 
 	
 }
 
 fun MAINStart() {
-    TskProp.UpdateAppTsk()
 
 }
 
