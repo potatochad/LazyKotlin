@@ -1,7 +1,7 @@
 package com.lazy.kotlin.utils.toX 
 
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.apps.*
 import com.lazy.kotlin.utils.string.*
 import androidx.compose.ui.unit.*
 import android.util.*
