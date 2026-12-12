@@ -2,7 +2,7 @@ package com.lazy.kotlin.utils
 
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.appsanddevice.*
+import com.lazy.kotlin.utils.apps.*
 import timber.log.Timber
 import android.app.*
 import androidx.core.app.*
