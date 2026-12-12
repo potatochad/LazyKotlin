@@ -1,11 +1,11 @@
-package com.lazy.kotlin.utils.saveData.list
+package com.lazy.kotlin.utils.save.list
 
 import com.lazy.kotlin.utils.log.*
-import com.lazy.kotlin.utils.varval.*
-import com.lazy.kotlin.utils.savedata.*
+import com.lazy.kotlin.utils.vars.*
+import com.lazy.kotlin.utils.save.*
 import com.lazy.kotlin.utils.string.*
 import com.lazy.kotlin.utils.*
-import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.classes.*
 import android.content.*
 import kotlin.collections.*
 
