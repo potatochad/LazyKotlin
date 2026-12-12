@@ -43,15 +43,6 @@ enum class WindErrors {
 
 /*
 
-lateinit var App: Context
-lateinit var AppNav: NavHostController
-lateinit var permission: ActivityResultLauncher<Str>
-
-var AppH by mState(0.dp)
-var AppW by mState(0.dp)
-var AppLazyH by mState(0.dp)
-var AppDensity by mState(0f)
-val AppPkg = "com.productivity.wind"
 
 //compose scope (lives as long as compose: not recommended)
 lateinit var scope: CoroutineScope
