@@ -82,14 +82,6 @@ class AppUI : ComponentActivity() {
         }
     }
 
-	
-
-	// happens for small interruptions too (dialogs, permission screens, another Activity)
-	override fun onPause() {
-		super.onPause()
-		
-		OnLeaveApp()
-	}
 
 	override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
