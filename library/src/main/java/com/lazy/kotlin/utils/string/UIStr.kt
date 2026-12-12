@@ -1,6 +1,6 @@
 package com.lazy.kotlin.utils.string
 
-import com.lazy.kotlin.utils.tox.*
+import com.lazy.kotlin.utils.classes.*
 import com.lazy.kotlin.utils.*
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.graphics.Color
