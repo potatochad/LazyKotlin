@@ -82,14 +82,7 @@ class AppUI : ComponentActivity() {
         }
     }
 
-	override fun onDestroy() {
-		super.onDestroy()
-
-		// prevents accidentally clearing a newer Activity.
-		if (AppActivity.it === this) {
-			AppActivity.it = null
-		}
-	}
+	
 
 	// happens for small interruptions too (dialogs, permission screens, another Activity)
 	override fun onPause() {
