@@ -98,6 +98,7 @@ internal var AppActivityCount = 0
     private set
 
 
+//‼️‼️‼️Every new assignment replaces the previous one.
 object AppLifecycle {
     var onResume: (() -> Unit)? = null
     var onPause: (() -> Unit)? = null
