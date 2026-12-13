@@ -123,70 +123,84 @@ object LazyKotlin {
 }
 
 
-//LIFECYCLE
+//ACTIVITY LIFECYCLE
 
-internal fun OnResume() {
+internal var AppStarted = false
+    private set
+
+internal var AppResumed = false
+    private set
+
+internal var AppActivityCount = 0
+    private set
+
+
+object AppLifecycle {
+
+    var onResume: (() -> Unit)? = null
+    var onPause: (() -> Unit)? = null
+
+    var onStart: (() -> Unit)? = null
+    var onStop: (() -> Unit)? = null
+
+    var onEnterApp: (() -> Unit)? = null
+    var onLeaveApp: (() -> Unit)? = null
+
+    var onNewIntent: ((Intent) -> Unit)? = null
+
+    var onActivityCreated: ((Activity, Bundle?) -> Unit)? = null
+    var onActivityDestroyed: ((Activity) -> Unit)? = null
 
 }
 
-internal fun OnDestroyed(activity: Activity) {
-    if (AppActivity.it === activity) {
-        AppActivity.it = null
-    }
-}
 
-internal fun OnLeaveApp() {
-
-}
-
-internal fun OnNewIntent(intent: Intent) {
-
-}
-
-
-//Even on activity delete keeps tracking
 class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
 
-    private var startedActivities = 0
+    private var count = 0
 
-    override fun onActivityCreated(
-        activity: Activity,
-        savedInstanceState: Bundle?
-    ) {
+    override fun onActivityCreated(a: Activity, b: Bundle?) {
+        AppLifecycle.onActivityCreated?.invoke(a, b)
     }
 
-    override fun onActivityStarted(activity: Activity) {
-        startedActivities++
-    }
+    override fun onActivityStarted(a: Activity) {
+        count++
+        AppActivityCount = count
 
-    override fun onActivityResumed(activity: Activity) {
-        if (activity is ComponentActivity) {
-            AppActivity.it = activity
-        }
-
-        OnResume()
-    }
-
-    override fun onActivityPaused(activity: Activity) {
-    }
-
-    override fun onActivityStopped(activity: Activity) {
-        startedActivities--
-
-        if (startedActivities <= 0) {
-            startedActivities = 0
-            OnLeaveApp()
+        if (count == 1) {
+            AppStarted = true
+            AppLifecycle.onStart?.invoke()
+            AppLifecycle.onEnterApp?.invoke()
         }
     }
 
-    override fun onActivitySaveInstanceState(
-        activity: Activity,
-        outState: Bundle
-    ) {
+    override fun onActivityResumed(a: Activity) {
+        if (a is ComponentActivity) AppActivity.it = a
+
+        AppResumed = true
+        AppLifecycle.onResume?.invoke()
     }
 
-    override fun onActivityDestroyed(activity: Activity) {
-        OnDestroyed(activity)
+    override fun onActivityPaused(a: Activity) {
+        AppResumed = false
+        AppLifecycle.onPause?.invoke()
     }
 
+    override fun onActivityStopped(a: Activity) {
+        count = (count - 1).coerceAtLeast(0)
+        AppActivityCount = count
+
+        if (count == 0) {
+            AppStarted = false
+            AppLifecycle.onStop?.invoke()
+            AppLifecycle.onLeaveApp?.invoke()
+        }
+    }
+
+    override fun onActivitySaveInstanceState(a: Activity, b: Bundle) {}
+
+    override fun onActivityDestroyed(a: Activity) {
+        if (AppActivity.it === a) AppActivity.it = null
+
+        AppLifecycle.onActivityDestroyed?.invoke(a)
+    }
 }
