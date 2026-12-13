@@ -55,37 +55,28 @@ object AppActivity {
 object LazyKotlin {
     fun Init(app: Application) {
         App = app.applicationContext
-        AppActivity.it = app
         pkgMyApp = App.packageName
 
-        //permissions
-        permission = app.registerForActivityResult(
-            ActivityResultContracts.RequestPermission()
-        ) { granted ->
-        }
-
-        //workers
         appWorker = OneWorker()
+        appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        appNonUIScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-        //app scopes
-        appScope = CoroutineScope(
-            SupervisorJob() + Dispatchers.Main.immediate
-        )
-
-        appNonUIScope = CoroutineScope(
-            SupervisorJob() + Dispatchers.Default
-        )
-
-        //lifecycle
         app.registerActivityLifecycleCallbacks(
             LazyKotlinLifecycle()
         )
+    }
 
+    fun InitActivity(activity: ComponentActivity) {
+        AppActivity.it = activity
+        
+        permission = activity.registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { granted ->
+        }
     }
 
     @Composable
     fun InitOnSetContent() {
-
         AppDensity = LocalDensity.current.density
         scope = rememberCoroutineScope()
 
@@ -93,8 +84,6 @@ object LazyKotlin {
 
         AppH = LocalConfiguration.current.screenHeightDp.dp
         AppW = LocalConfiguration.current.screenWidthDp.dp
-        AppLazyH = AppH
-
     }
 }
 
@@ -111,7 +100,6 @@ internal var AppActivityCount = 0
 
 
 object AppLifecycle {
-
     var onResume: (() -> Unit)? = null
     var onPause: (() -> Unit)? = null
 
@@ -125,7 +113,6 @@ object AppLifecycle {
 
     var onActivityCreated: ((Activity, Bundle?) -> Unit)? = null
     var onActivityDestroyed: ((Activity) -> Unit)? = null
-
 }
 
 
