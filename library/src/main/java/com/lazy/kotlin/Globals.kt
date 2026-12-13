@@ -98,21 +98,45 @@ internal var AppActivityCount = 0
     private set
 
 
-//‼️‼️‼️Every new assignment replaces the previous one.
 object AppLifecycle {
-    var onResume: (() -> Unit)? = null
-    var onPause: (() -> Unit)? = null
+    private val resume = mutableListOf<() -> Unit>()
+    private val pause = mutableListOf<() -> Unit>()
+    private val start = mutableListOf<() -> Unit>()
+    private val stop = mutableListOf<() -> Unit>()
+    private val enter = mutableListOf<() -> Unit>()
+    private val leave = mutableListOf<() -> Unit>()
 
-    var onStart: (() -> Unit)? = null
-    var onStop: (() -> Unit)? = null
+    private val newIntent = mutableListOf<(Intent) -> Unit>()
+    private val created = mutableListOf<(Activity, Bundle?) -> Unit>()
+    private val destroyed = mutableListOf<(Activity) -> Unit>()
 
-    var onEnterApp: (() -> Unit)? = null
-    var onLeaveApp: (() -> Unit)? = null
+    fun onResume(action: () -> Unit) = resume.add(action)
+    fun onPause(action: () -> Unit) = pause.add(action)
 
-    var onNewIntent: ((Intent) -> Unit)? = null
+    fun onStart(action: () -> Unit) = start.add(action)
+    fun onStop(action: () -> Unit) = stop.add(action)
 
-    var onActivityCreated: ((Activity, Bundle?) -> Unit)? = null
-    var onActivityDestroyed: ((Activity) -> Unit)? = null
+    fun onEnterApp(action: () -> Unit) = enter.add(action)
+    fun onLeaveApp(action: () -> Unit) = leave.add(action)
+
+    fun onNewIntent(action: (Intent) -> Unit) = newIntent.add(action)
+
+    fun onActivityCreated(action: (Activity, Bundle?) -> Unit) = created.add(action)
+    fun onActivityDestroyed(action: (Activity) -> Unit) = destroyed.add(action)
+
+
+    internal fun resume() = resume.forEach { it() }
+    internal fun pause() = pause.forEach { it() }
+
+    internal fun start() = start.forEach { it() }
+    internal fun stop() = stop.forEach { it() }
+
+    internal fun enter() = enter.forEach { it() }
+    internal fun leave() = leave.forEach { it() }
+
+    internal fun newIntent(i: Intent) = newIntent.forEach { it(i) }
+    internal fun created(a: Activity, b: Bundle?) = created.forEach { it(a, b) }
+    internal fun destroyed(a: Activity) = destroyed.forEach { it(a) }
 }
 
 
@@ -120,40 +144,38 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
     private var count = 0
 
     override fun onActivityCreated(a: Activity, b: Bundle?) {
-        AppLifecycle.onActivityCreated?.invoke(a, b)
+        AppLifecycle.created(a, b)
     }
 
     override fun onActivityStarted(a: Activity) {
-        count++
-        AppActivityCount = count
+        AppActivityCount = ++count
 
         if (count == 1) {
-            AppStarted = true
-            AppLifecycle.onStart?.invoke()
-            AppLifecycle.onEnterApp?.invoke()
+            AppStarted = yes
+            AppLifecycle.start()
+            AppLifecycle.enter()
         }
     }
 
     override fun onActivityResumed(a: Activity) {
         if (a is ComponentActivity) AppActivity.it = a
 
-        AppResumed = true
-        AppLifecycle.onResume?.invoke()
+        AppResumed = yes
+        AppLifecycle.resume()
     }
 
     override fun onActivityPaused(a: Activity) {
-        AppResumed = false
-        AppLifecycle.onPause?.invoke()
+        AppResumed = no
+        AppLifecycle.pause()
     }
 
     override fun onActivityStopped(a: Activity) {
-        count = (count - 1).coerceAtLeast(0)
-        AppActivityCount = count
+        AppActivityCount = --count
 
         if (count == 0) {
-            AppStarted = false
-            AppLifecycle.onStop?.invoke()
-            AppLifecycle.onLeaveApp?.invoke()
+            AppStarted = no
+            AppLifecycle.stop()
+            AppLifecycle.leave()
         }
     }
 
@@ -161,7 +183,6 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
 
     override fun onActivityDestroyed(a: Activity) {
         if (AppActivity.it === a) AppActivity.it = null
-
-        AppLifecycle.onActivityDestroyed?.invoke(a)
+        AppLifecycle.destroyed(a)
     }
 }
