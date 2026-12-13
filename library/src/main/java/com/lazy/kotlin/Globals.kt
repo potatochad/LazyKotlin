@@ -1,31 +1,44 @@
-package com.lazy.kotlin            
+/* USAGE EXAMPLE
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        //Better to call it in app class
+        LazyKotlin.Init(this)//!!!
+
+        setContent {
+            LazyKotlin.InitOnSetContent()
+
+            AppContent()//YOUR UI
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        OnNewIntent(intent)
+    }
+}
+*/
+
+package com.lazy.kotlin
 
 import com.lazy.kotlin.utils.*
 import android.app.*
+import android.content.*
+import android.os.*
 import androidx.compose.ui.unit.*
 import androidx.compose.runtime.*
-import android.os.*
-import android.content.*
-import androidx.compose.ui.platform.*
-import kotlinx.coroutines.*
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.getValue
-import android.content.Intent
+import androidx.compose.ui.platform.*
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.navigation.compose.rememberNavController
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.lifecycle.lifecycleScope
 import androidx.core.view.*
-import androidx.lifecycle.*
+import kotlinx.coroutines.*
 import java.lang.ref.WeakReference
-import android.app.Activity
-import android.app.Application
-import android.os.Bundle
-
 
 
 internal lateinit var App: Context
@@ -62,164 +75,118 @@ internal object AppActivity {
 
 
 object LazyKotlin {
-    
-    fun Init(activity: Activity) {
+
+    fun Init(activity: ComponentActivity) {
+
         App = activity.applicationContext
-        // AppActivity.it = activity
+        AppActivity.it = activity
         pkgMyApp = App.packageName
 
-		/*
-		activity.application.registerActivityLifecycleCallbacks(
-			LazyKotlinLifecycle()
-		)
-		*/
-
-		/*
+        //permissions
         permission = activity.registerForActivityResult(
             ActivityResultContracts.RequestPermission()
-        )
-		*/
+        ) { granted ->
+        }
+
+        //workers
         appWorker = OneWorker()
 
-        //appScope = activity.lifecycleScope
-		appNonUIScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-		
+        //app scopes
+        appScope = CoroutineScope(
+            SupervisorJob() + Dispatchers.Main.immediate
+        )
 
-		/*
-        try {
-			AppCrash.printLastCrash(App)
-			AppCrash.install(App)
-		} catch(e: Exception){
-			Vlog("Logs crashed: ${e.message}")
-        }
-		*/
+        appNonUIScope = CoroutineScope(
+            SupervisorJob() + Dispatchers.Default
+        )
 
-        
+        //lifecycle
+        activity.application.registerActivityLifecycleCallbacks(
+            LazyKotlinLifecycle()
+        )
 
-        //HandleIntent(intent)
-		
-		//AppStart_beforeUI()
-        
     }
 
-	@Composable
-    fun InitOnSetContent(){
+    @Composable
+    fun InitOnSetContent() {
+
         AppDensity = LocalDensity.current.density
-		scope = rememberCoroutineScope()
+        scope = rememberCoroutineScope()
 
-		AppNav = rememberNavController()
-		AppH = LocalConfiguration.current.screenHeightDp.dp
-		AppW = LocalConfiguration.current.screenWidthDp.dp
-		//AppLazyH = AppH - Device.bottomBarHeight()
+        AppNav = rememberNavController()
 
-		
+        AppH = LocalConfiguration.current.screenHeightDp.dp
+        AppW = LocalConfiguration.current.screenWidthDp.dp
+        AppLazyH = AppH
+
     }
 }
 
 
-internal fun OnResume(){
-	
-}
-/*
-internal fun OnDestroyed(){
-	// prevents accidentally clearing a newer Activity.
-	if (AppActivity.it === this) {
-		AppActivity.it = null
-	}
-}
-*/
-internal fun OnLeaveApp(){
-	
-}
-internal fun OnNewIntent(intent: Intent){
-	//HandleIntent(intent)
+//LIFECYCLE
+
+internal fun OnResume() {
+
 }
 
+internal fun OnDestroyed(activity: Activity) {
+    if (AppActivity.it === activity) {
+        AppActivity.it = null
+    }
+}
+
+internal fun OnLeaveApp() {
+
+}
+
+internal fun OnNewIntent(intent: Intent) {
+
+}
 
 
 //Even on activity delete keeps tracking
-/*
 class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
+
+    private var startedActivities = 0
+
     override fun onActivityCreated(
         activity: Activity,
         savedInstanceState: Bundle?
     ) {
-        OnCreated(activity, savedInstanceState)
     }
 
     override fun onActivityStarted(activity: Activity) {
-        OnStarted(activity)
+        startedActivities++
     }
 
     override fun onActivityResumed(activity: Activity) {
-        OnResume(activity)
+        if (activity is ComponentActivity) {
+            AppActivity.it = activity
+        }
+
+        OnResume()
     }
 
     override fun onActivityPaused(activity: Activity) {
-        OnPaused(activity)
     }
 
     override fun onActivityStopped(activity: Activity) {
-        OnStopped(activity)
+        startedActivities--
+
+        if (startedActivities <= 0) {
+            startedActivities = 0
+            OnLeaveApp()
+        }
     }
 
     override fun onActivitySaveInstanceState(
         activity: Activity,
         outState: Bundle
     ) {
-        OnSaveInstanceState(activity, outState)
     }
 
     override fun onActivityDestroyed(activity: Activity) {
         OnDestroyed(activity)
     }
-	
+
 }
-*/
-
-/*
-class AppUI : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-		WindowCompat.enableEdgeToEdge(window)
-		
-		AppActivity.it = this
-		App = this.applicationContext
-		appScope = lifecycleScope
-		appNonUIScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-		
-		permission = registerForActivityResult(
-            ActivityResultContracts.RequestPermission()
-        ) { granted ->
-            log("permission granted?: $granted")
-		}
-		
-		HandleIntent(intent)
-		
-		AppStart_beforeUI()
-		
-
-        setContent { 
-			AppDensity = LocalDensity.current.density
-			scope = rememberCoroutineScope()
-
-			AppNav = rememberNavController()
-			AppH = LocalConfiguration.current.screenHeightDp.dp
-			AppW = LocalConfiguration.current.screenWidthDp.dp
-			AppLazyH = AppH - Device.bottomBarHeight()
-
-			Bar.userLocation = toLatLng(Bar.userLatLng)
-			
-			BottomAppBarPadding{
-				AppContent()
-			}
-			
-        }
-    }
-}
-*/
-
-
-
-
