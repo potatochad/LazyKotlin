@@ -77,13 +77,16 @@ object LazyKotlin {
 
     @Composable
     fun InitOnSetContent() {
-        //I CAN CALL SOME ON UI THINGY OR LIKE VAR ETC...AND THATS HOW I COULD CONNECT IT
         AppDensity = Device.density
         AppH = Device.screenH
         AppW = Device.screenW
 
         scope = rememberCoroutineScope()
         AppNav = rememberNavController()
+
+        LaunchedEffect(Unit) {
+            AppState.ui()
+        }
     }
 }
 
@@ -100,7 +103,7 @@ internal var AppActivityCount = 0
     private set
 
 
-//‼️‼️Dont call in compose!! Get infinite onX, and crashes app.
+//Dont call in compose!! Get infinite onX, and crashes app.
 object AppState {
     private fun <T> events() = mutableListOf<T>()
     private fun <T> add(list: MutableList<T>, action: T) = list.add(action).let { this }
@@ -112,6 +115,7 @@ object AppState {
     private val stop = events<() -> Unit>()
     private val enter = events<() -> Unit>()
     private val leave = events<() -> Unit>()
+    private val uiEvents = events<() -> Unit>()
 
     private val created = events<(Activity, Bundle?) -> Unit>()
     private val destroyed = events<(Activity) -> Unit>()
@@ -124,6 +128,7 @@ object AppState {
     fun onLeaveApp(action: () -> Unit) = add(leave, action)
     fun onActivityCreated(action: (Activity, Bundle?) -> Unit) = add(created, action)
     fun onActivityDestroyed(action: (Activity) -> Unit) = add(destroyed, action)
+    fun onUI(action: () -> Unit) = add(uiEvents, action)
 
     internal fun resume() = call(resume) { it() }
     internal fun pause() = call(pause) { it() }
@@ -133,6 +138,7 @@ object AppState {
     internal fun leave() = call(leave) { it() }
     internal fun created(a: Activity, b: Bundle?) = call(created) { it(a, b) }
     internal fun destroyed(a: Activity) = call(destroyed) { it(a) }
+    internal fun ui() = call(uiEvents) { it() }
 }
 
 
