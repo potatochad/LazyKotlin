@@ -87,7 +87,8 @@ object LazyKotlin {
 }
 
 
-//ACTIVITY LIFECYCLE
+
+//------------ACTIVITY LIFECYCLE---------
 internal var AppStarted = no
     private set
 
@@ -99,53 +100,46 @@ internal var AppActivityCount = 0
 
 
 object AppState {
-    private val resume = mutableListOf<() -> Unit>()
-    private val pause = mutableListOf<() -> Unit>()
-    private val start = mutableListOf<() -> Unit>()
-    private val stop = mutableListOf<() -> Unit>()
-    private val enter = mutableListOf<() -> Unit>()
-    private val leave = mutableListOf<() -> Unit>()
+    private fun <T> events() = mutableListOf<T>()
+    private fun <T> call(list: List<T>, action: (T) -> Unit) = list.forEach(action)
 
-    private val newIntent = mutableListOf<(Intent) -> Unit>()
-    private val created = mutableListOf<(Activity, Bundle?) -> Unit>()
-    private val destroyed = mutableListOf<(Activity) -> Unit>()
+    private val resume = events<() -> Unit>()
+    private val pause = events<() -> Unit>()
+    private val start = events<() -> Unit>()
+    private val stop = events<() -> Unit>()
+    private val enter = events<() -> Unit>()
+    private val leave = events<() -> Unit>()
 
-    fun onResume(action: () -> Unit) = resume.add(action)
-    fun onPause(action: () -> Unit) = pause.add(action)
+    private val newIntent = events<(Intent) -> Unit>()
+    private val created = events<(Activity, Bundle?) -> Unit>()
+    private val destroyed = events<(Activity) -> Unit>()
 
-    fun onStart(action: () -> Unit) = start.add(action)
-    fun onStop(action: () -> Unit) = stop.add(action)
+    fun onResume(action: () -> Unit) { resume.add(action) }
+    fun onPause(action: () -> Unit) { pause.add(action) }
+    fun onStart(action: () -> Unit) { start.add(action) }
+    fun onStop(action: () -> Unit) { stop.add(action) }
+    fun onEnterApp(action: () -> Unit) { enter.add(action) }
+    fun onLeaveApp(action: () -> Unit) { leave.add(action) }
+    fun onNewIntent(action: (Intent) -> Unit) { newIntent.add(action) }
+    fun onActivityCreated(action: (Activity, Bundle?) -> Unit) { created.add(action) }
+    fun onActivityDestroyed(action: (Activity) -> Unit) { destroyed.add(action) }
 
-    fun onEnterApp(action: () -> Unit) = enter.add(action)
-    fun onLeaveApp(action: () -> Unit) = leave.add(action)
-
-    fun onNewIntent(action: (Intent) -> Unit) = newIntent.add(action)
-
-    fun onActivityCreated(action: (Activity, Bundle?) -> Unit) = created.add(action)
-    fun onActivityDestroyed(action: (Activity) -> Unit) = destroyed.add(action)
-
-
-    internal fun resume() = resume.forEach { it() }
-    internal fun pause() = pause.forEach { it() }
-
-    internal fun start() = start.forEach { it() }
-    internal fun stop() = stop.forEach { it() }
-
-    internal fun enter() = enter.forEach { it() }
-    internal fun leave() = leave.forEach { it() }
-
-    internal fun newIntent(i: Intent) = newIntent.forEach { it(i) }
-    internal fun created(a: Activity, b: Bundle?) = created.forEach { it(a, b) }
-    internal fun destroyed(a: Activity) = destroyed.forEach { it(a) }
+    internal fun resume() = call(resume) { it() }
+    internal fun pause() = call(pause) { it() }
+    internal fun start() = call(start) { it() }
+    internal fun stop() = call(stop) { it() }
+    internal fun enter() = call(enter) { it() }
+    internal fun leave() = call(leave) { it() }
+    internal fun newIntent(i: Intent) = call(newIntent) { it(i) }
+    internal fun created(a: Activity, b: Bundle?) = call(created) { it(a, b) }
+    internal fun destroyed(a: Activity) = call(destroyed) { it(a) }
 }
 
 
 class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
     private var count = 0
 
-    override fun onActivityCreated(a: Activity, b: Bundle?) {
-        AppState.created(a, b)
-    }
+    override fun onActivityCreated(a: Activity, b: Bundle?) = AppState.created(a, b)
 
     override fun onActivityStarted(a: Activity) {
         AppActivityCount = ++count
@@ -159,7 +153,6 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
 
     override fun onActivityResumed(a: Activity) {
         if (a is ComponentActivity) AppActivity.it = a
-
         AppResumed = yes
         AppState.resume()
     }
@@ -170,7 +163,8 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
     }
 
     override fun onActivityStopped(a: Activity) {
-        AppActivityCount = --count
+        count = (count - 1).coerceAtLeast(0)
+        AppActivityCount = count
 
         if (count == 0) {
             AppStarted = no
@@ -179,10 +173,14 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
         }
     }
 
-    override fun onActivitySaveInstanceState(a: Activity, b: Bundle) {}
+    override fun onActivitySaveInstanceState(a: Activity, b: Bundle?) {}
 
     override fun onActivityDestroyed(a: Activity) {
         if (AppActivity.it === a) AppActivity.it = null
         AppState.destroyed(a)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        AppState.newIntent(intent)
     }
 }
