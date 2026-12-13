@@ -14,6 +14,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
 import kotlin.collections.*
 
+
+
+val LocalDensity.Companion.it
+    @Composable get() = current.density
+
+val LocalConfiguration.Companion.screenH
+    @Composable get() = current.screenHeightDp.dp
+
+val LocalConfiguration.Companion.screenW
+    @Composable get() = current.screenWidthDp.dp
+
+
 /*
 @Composable
 fun StatusBarHeight(): Int {
