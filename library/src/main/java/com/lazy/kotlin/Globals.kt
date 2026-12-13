@@ -1,25 +1,3 @@
-/* USAGE EXAMPLE
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        //Better to call it in app class
-        LazyKotlin.Init(this)//!!!
-
-        setContent {
-            LazyKotlin.InitOnSetContent()
-
-            AppContent()//YOUR UI
-        }
-    }
-
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        OnNewIntent(intent)
-    }
-}
-*/
-
 package com.lazy.kotlin
 
 import com.lazy.kotlin.utils.*
@@ -75,14 +53,13 @@ object AppActivity {
 
 
 object LazyKotlin {
-    fun Init(activity: ComponentActivity) {
-
-        App = activity.applicationContext
-        AppActivity.it = activity
+    fun Init(app: Application) {
+        App = app.applicationContext
+        AppActivity.it = app
         pkgMyApp = App.packageName
 
         //permissions
-        permission = activity.registerForActivityResult(
+        permission = app.registerForActivityResult(
             ActivityResultContracts.RequestPermission()
         ) { granted ->
         }
@@ -100,7 +77,7 @@ object LazyKotlin {
         )
 
         //lifecycle
-        activity.application.registerActivityLifecycleCallbacks(
+        app.registerActivityLifecycleCallbacks(
             LazyKotlinLifecycle()
         )
 
