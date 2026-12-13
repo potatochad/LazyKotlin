@@ -99,6 +99,7 @@ internal var AppActivityCount = 0
     private set
 
 
+//Dont call in compose!! Get infinite onX, and crashes app.
 object AppState {
     private fun <T> events() = mutableListOf<T>()
     private fun <T> call(list: List<T>, action: (T) -> Unit) = list.forEach(action)
