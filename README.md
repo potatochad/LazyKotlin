@@ -1,2 +1,2 @@
 # LazyKotlin
-A reusable Kotlin Android utility library that is in productionnn
+A reusable Kotlin Android utility library that is still in production.
