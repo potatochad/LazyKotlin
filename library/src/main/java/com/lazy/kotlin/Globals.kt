@@ -77,13 +77,12 @@ object LazyKotlin {
 
     @Composable
     fun InitOnSetContent() {
-        AppDensity = LocalDensity.current.density
+        AppDensity = LocalDensity.it
+        AppH = LocalConfiguration.screenH
+        AppW = LocalConfiguration.screenW
+
         scope = rememberCoroutineScope()
-
         AppNav = rememberNavController()
-
-        AppH = LocalConfiguration.current.screenHeightDp.dp
-        AppW = LocalConfiguration.current.screenWidthDp.dp
     }
 }
 
