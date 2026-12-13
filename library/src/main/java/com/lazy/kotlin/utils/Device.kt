@@ -11,7 +11,7 @@ import android.provider.Settings
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.platform.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.*
 import kotlin.collections.*
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
