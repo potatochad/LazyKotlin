@@ -17,15 +17,18 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
 
 
-val LocalDensity.Companion.it
-    @Composable get() = current.density
 
-val LocalConfiguration.Companion.screenH
-    @Composable get() = current.screenHeightDp.dp
+object Device {
+    val density @Composable get() = LocalDensity.current.density
+    val screenH @Composable get() = LocalConfiguration.current.screenHeightDp.dp
+    val screenW @Composable get() = LocalConfiguration.current.screenWidthDp.dp
 
-val LocalConfiguration.Companion.screenW
-    @Composable get() = current.screenWidthDp.dp
-
+	@Composable
+    fun bottomBarHeight(): Dp {
+        val insets = WindowInsets.navigationBars
+        return with(density) { insets.getBottom(this).toDp() }
+	}
+}
 
 /*
 @Composable
@@ -33,16 +36,6 @@ fun StatusBarHeight(): Int {
     val insets = WindowInsets.statusBars.asPaddingValues()
     val density = LocalDensity.current
     return with(density) { insets.calculateTopPadding().toPx().toInt() }
-}
-
-object Device {
-    @Composable
-    fun bottomBarHeight(): Dp {
-        val insets = WindowInsets.navigationBars // includes bottom system bar
-        val density = LocalDensity.current
-        return with(density) { insets.getBottom(this).toDp() }
-    }
-
 }
 
 fun CopyToClipboard(txt: Str) {
