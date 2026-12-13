@@ -2,5 +2,5 @@
 >
 > — LazyKotlin
 
-<sub> A reusable Kotlin Android utility library, actively in development.</sub>
+<sub> A reusable Kotlin Android utility library, currently under development.</sub>
 
