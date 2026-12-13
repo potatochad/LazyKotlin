@@ -23,11 +23,14 @@ object Device {
     val screenH @Composable get() = LocalConfiguration.current.screenHeightDp.dp
     val screenW @Composable get() = LocalConfiguration.current.screenWidthDp.dp
 
-	@Composable
+	
+    @Composable
     fun bottomBarHeight(): Dp {
         val insets = WindowInsets.navigationBars
-        return with(density) { insets.getBottom(this).toDp() }
-	}
+        return with(LocalDensity.current) {
+            insets.getBottom(this).toDp()
+        }
+    }
 }
 
 /*
