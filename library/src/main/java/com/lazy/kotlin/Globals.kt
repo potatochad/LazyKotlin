@@ -98,7 +98,7 @@ internal var AppActivityCount = 0
     private set
 
 
-object AppLifecycle {
+object AppState {
     private val resume = mutableListOf<() -> Unit>()
     private val pause = mutableListOf<() -> Unit>()
     private val start = mutableListOf<() -> Unit>()
@@ -144,7 +144,7 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
     private var count = 0
 
     override fun onActivityCreated(a: Activity, b: Bundle?) {
-        AppLifecycle.created(a, b)
+        AppState.created(a, b)
     }
 
     override fun onActivityStarted(a: Activity) {
@@ -152,8 +152,8 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
 
         if (count == 1) {
             AppStarted = yes
-            AppLifecycle.start()
-            AppLifecycle.enter()
+            AppState.start()
+            AppState.enter()
         }
     }
 
@@ -161,12 +161,12 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
         if (a is ComponentActivity) AppActivity.it = a
 
         AppResumed = yes
-        AppLifecycle.resume()
+        AppState.resume()
     }
 
     override fun onActivityPaused(a: Activity) {
         AppResumed = no
-        AppLifecycle.pause()
+        AppState.pause()
     }
 
     override fun onActivityStopped(a: Activity) {
@@ -174,8 +174,8 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
 
         if (count == 0) {
             AppStarted = no
-            AppLifecycle.stop()
-            AppLifecycle.leave()
+            AppState.stop()
+            AppState.leave()
         }
     }
 
@@ -183,6 +183,6 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
 
     override fun onActivityDestroyed(a: Activity) {
         if (AppActivity.it === a) AppActivity.it = null
-        AppLifecycle.destroyed(a)
+        AppState.destroyed(a)
     }
 }
