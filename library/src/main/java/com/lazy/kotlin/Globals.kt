@@ -110,7 +110,6 @@ object AppState {
     private val enter = events<() -> Unit>()
     private val leave = events<() -> Unit>()
 
-    private val newIntent = events<(Intent) -> Unit>()
     private val created = events<(Activity, Bundle?) -> Unit>()
     private val destroyed = events<(Activity) -> Unit>()
 
@@ -120,7 +119,6 @@ object AppState {
     fun onStop(action: () -> Unit) { stop.add(action) }
     fun onEnterApp(action: () -> Unit) { enter.add(action) }
     fun onLeaveApp(action: () -> Unit) { leave.add(action) }
-    fun onNewIntent(action: (Intent) -> Unit) { newIntent.add(action) }
     fun onActivityCreated(action: (Activity, Bundle?) -> Unit) { created.add(action) }
     fun onActivityDestroyed(action: (Activity) -> Unit) { destroyed.add(action) }
 
@@ -130,10 +128,10 @@ object AppState {
     internal fun stop() = call(stop) { it() }
     internal fun enter() = call(enter) { it() }
     internal fun leave() = call(leave) { it() }
-    internal fun newIntent(i: Intent) = call(newIntent) { it(i) }
     internal fun created(a: Activity, b: Bundle?) = call(created) { it(a, b) }
     internal fun destroyed(a: Activity) = call(destroyed) { it(a) }
 }
+
 
 
 class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
@@ -173,14 +171,10 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
         }
     }
 
-    override fun onActivitySaveInstanceState(a: Activity, b: Bundle?) {}
+    override fun onActivitySaveInstanceState(a: Activity, b: Bundle) {}
 
     override fun onActivityDestroyed(a: Activity) {
         if (AppActivity.it === a) AppActivity.it = null
         AppState.destroyed(a)
-    }
-
-    override fun onNewIntent(intent: Intent) {
-        AppState.newIntent(intent)
     }
 }
