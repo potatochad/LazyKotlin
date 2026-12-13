@@ -99,9 +99,10 @@ internal var AppActivityCount = 0
     private set
 
 
-//Dont call in compose!! Get infinite onX, and crashes app.
+//‼️‼️Dont call in compose!! Get infinite onX, and crashes app.
 object AppState {
     private fun <T> events() = mutableListOf<T>()
+    private fun <T> add(list: MutableList<T>, action: T) = list.add(action).let { this }
     private fun <T> call(list: List<T>, action: (T) -> Unit) = list.forEach(action)
 
     private val resume = events<() -> Unit>()
@@ -114,14 +115,14 @@ object AppState {
     private val created = events<(Activity, Bundle?) -> Unit>()
     private val destroyed = events<(Activity) -> Unit>()
 
-    fun onResume(action: () -> Unit) { resume.add(action) }
-    fun onPause(action: () -> Unit) { pause.add(action) }
-    fun onStart(action: () -> Unit) { start.add(action) }
-    fun onStop(action: () -> Unit) { stop.add(action) }
-    fun onEnterApp(action: () -> Unit) { enter.add(action) }
-    fun onLeaveApp(action: () -> Unit) { leave.add(action) }
-    fun onActivityCreated(action: (Activity, Bundle?) -> Unit) { created.add(action) }
-    fun onActivityDestroyed(action: (Activity) -> Unit) { destroyed.add(action) }
+    fun onResume(action: () -> Unit) = add(resume, action)
+    fun onPause(action: () -> Unit) = add(pause, action)
+    fun onStart(action: () -> Unit) = add(start, action)
+    fun onStop(action: () -> Unit) = add(stop, action)
+    fun onEnterApp(action: () -> Unit) = add(enter, action)
+    fun onLeaveApp(action: () -> Unit) = add(leave, action)
+    fun onActivityCreated(action: (Activity, Bundle?) -> Unit) = add(created, action)
+    fun onActivityDestroyed(action: (Activity) -> Unit) = add(destroyed, action)
 
     internal fun resume() = call(resume) { it() }
     internal fun pause() = call(pause) { it() }
@@ -132,7 +133,6 @@ object AppState {
     internal fun created(a: Activity, b: Bundle?) = call(created) { it(a, b) }
     internal fun destroyed(a: Activity) = call(destroyed) { it(a) }
 }
-
 
 
 class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
@@ -179,3 +179,6 @@ class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
         AppState.destroyed(a)
     }
 }
+
+
+
