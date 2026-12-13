@@ -77,6 +77,7 @@ object LazyKotlin {
 
     @Composable
     fun InitOnSetContent() {
+        //I CAN CALL SOME ON UI THINGY OR LIKE VAR ETC...AND THATS HOW I COULD CONNECT IT
         AppDensity = Device.density
         AppH = Device.screenH
         AppW = Device.screenW
