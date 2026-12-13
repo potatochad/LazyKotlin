@@ -26,10 +26,6 @@ import androidx.compose.ui.window.*
 import androidx.compose.animation.*
 
 
-/*
-
-
-
 /*thumbColor: Color = Color.Unspecified,
         activeTrackColor: Color = Color.Unspecified,
         activeTickColor: Color = Color.Unspecified,
@@ -42,6 +38,7 @@ import androidx.compose.animation.*
         disabledInactiveTickColor: Color = Color.Unspecified,
     ): SliderColors =*/
 
+/*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BasicSlider(
