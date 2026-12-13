@@ -41,15 +41,15 @@ import kotlinx.coroutines.*
 import java.lang.ref.WeakReference
 
 
-internal lateinit var App: Context
-internal lateinit var pkgMyApp: Str
-internal lateinit var permission: ActivityResultLauncher<Str>
+lateinit var App: Context
+lateinit var pkgMyApp: Str
+lateinit var permission: ActivityResultLauncher<Str>
 lateinit var AppNav: NavHostController
 
-internal var AppH by mState(0.dp)
-internal var AppW by mState(0.dp)
-internal var AppLazyH by mState(0.dp)
-internal var AppDensity by mState(0f)
+var AppH by mState(0.dp)
+var AppW by mState(0.dp)
+var AppLazyH by mState(0.dp)
+var AppDensity by mState(0f)
 
 //compose scope (lives as long as compose: not recommended)
 lateinit var scope: CoroutineScope
@@ -63,7 +63,7 @@ lateinit var appWorker: OneWorker
 
 //!!difficult to use ON PURPOSE. Activity should be used only when necessary
 //*component activity, same as activity, just more UI features*
-internal object AppActivity {
+object AppActivity {
     private var activityRef: WeakReference<ComponentActivity>? = null
 
     var it: ComponentActivity?
@@ -75,7 +75,6 @@ internal object AppActivity {
 
 
 object LazyKotlin {
-
     fun Init(activity: ComponentActivity) {
 
         App = activity.applicationContext
@@ -124,11 +123,10 @@ object LazyKotlin {
 
 
 //ACTIVITY LIFECYCLE
-
-internal var AppStarted = false
+internal var AppStarted = no
     private set
 
-internal var AppResumed = false
+internal var AppResumed = no
     private set
 
 internal var AppActivityCount = 0
@@ -155,7 +153,6 @@ object AppLifecycle {
 
 
 class LazyKotlinLifecycle : Application.ActivityLifecycleCallbacks {
-
     private var count = 0
 
     override fun onActivityCreated(a: Activity, b: Bundle?) {
