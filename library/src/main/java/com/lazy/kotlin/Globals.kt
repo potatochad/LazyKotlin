@@ -69,7 +69,7 @@ object LazyKotlin {
     fun InitActivity(activity: ComponentActivity) {
         AppActivity.it = activity
         
-        permission = activity.registerForActivityResult(ActivityResultContracts.RequestPermission())
+        permission = activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) {} //needs an empty {} oddly   
     }
 
     @Composable
