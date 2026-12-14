@@ -56,8 +56,8 @@ object AppActivity {
 object LazyKotlin {
     fun Init(app: Application) {
         try {
-			AppCrash.printLastCrash(this)
-			AppCrash.install(this)
+			AppCrash.printLastCrash(app)
+			AppCrash.install(app)
 		} catch(e: Exception){
 			log("Logging crashed: ${e.message}")
         }
