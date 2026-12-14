@@ -89,8 +89,6 @@ fun folder(folderName: String): File {
 }
 
 
-/*
-
 fun getMyAppLogs(add: (String) -> Unit) = appScope.launch {
     withContext(Dispatchers.IO) {
         val pid = android.os.Process.myPid()
@@ -115,38 +113,3 @@ fun getMyAppLogs(add: (String) -> Unit) = appScope.launch {
         }
     }
 }
-
-fun getMyAppLogs() {
-	val main = Handler(Looper.getMainLooper())
-
-	fun AddLog(s: String) {
-		Bar.logs.add(s)
-
-		if (Bar.logs.size > 2000) {
-			Bar.logs.subList(0, Bar.logs.size - 2000).clear()
-		}
-	}
-	
-	Thread {
-		val pid = android.os.Process.myPid()
-		val process = Runtime.getRuntime().exec("logcat --pid=$pid *:W")
-		val reader = BufferedReader(InputStreamReader(process.inputStream))
-
-		reader.forEachLine { line ->
-			val s = line.replace(Regex("""^\d{2}-\d{2}\s+|\s+\d+\s+\d+\s+"""), " ").takeLast(3000)
-			if ("ApkAssets: Deleting" in s) return@forEachLine
-			if ("WindowOnBackDispatcher" in s) return@forEachLine
-			if (" W " in s) return@forEachLine
-
-			main.post {
-                val last = Bar.logs.lastOrNull()
-
-                if (last != s || "[bad]" in s) {
-                    AddLog(s)
-                }
-			}
-		}
-	}.start()
-}
-
-*/
