@@ -90,11 +90,12 @@ fun folder(folderName: String): File {
 }
 
 
-fun getMyAppLogs(add: (String) -> Unit) = CoroutineScope(Dispatchers.Main).launch {
-    withContext(Dispatchers.IO) {
-        val pid = android.os.Process.myPid()
+fun getMyAppLogs(add: (String) -> Unit) {
+    val main = Handler(Looper.getMainLooper())
+
+    Thread {
         val reader = Runtime.getRuntime()
-            .exec("logcat --pid=$pid *:W")
+            .exec("logcat --pid=${android.os.Process.myPid()} *:W")
             .inputStream.bufferedReader()
 
         var last = ""
@@ -110,7 +111,7 @@ fun getMyAppLogs(add: (String) -> Unit) = CoroutineScope(Dispatchers.Main).launc
             if (last == s && "[bad]" !in s) return@forEachLine
 
             last = s
-            withContext(Dispatchers.Main) { add(s) }
+            main.post { add(s) }
         }
-    }
+    }.start()
 }
