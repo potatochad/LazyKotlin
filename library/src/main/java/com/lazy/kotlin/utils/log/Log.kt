@@ -66,6 +66,27 @@ fun VlogOne(
     )
 }
 
+class VlogTimer(val name: String = "") {
+
+    private val start = System.nanoTime()
+
+    fun stop() {
+        val ms = String.format(
+            "%.3f",
+            (System.nanoTime() - start) / 1_000_000.0
+        )
+
+        Vlog("${if (name.isEmpty()) "It" else name} took ${ms}ms")
+    }
+}
+
+fun folder(folderName: String): File {
+    val folder = File(App.filesDir, folderName)
+    if (!folder.exists()) {
+        folder.mkdirs()
+    }
+    return folder
+}
 
 
 /*
@@ -100,30 +121,6 @@ fun getMyAppLogs() {
 			}
 		}
 	}.start()
-}
-
-
-
-fun folder(folderName: String): File {
-    val folder = File(App.filesDir, folderName)
-    if (!folder.exists()) {
-        folder.mkdirs()
-    }
-    return folder
-}
-
-class logTimer(val name: String = "") {
-
-    private val start = System.nanoTime()
-
-    fun stop() {
-        val ms = String.format(
-            "%.3f",
-            (System.nanoTime() - start) / 1_000_000.0
-        )
-
-        Vlog("${if (name.isEmpty()) "It" else name} took ${ms}ms")
-    }
 }
 
 */
