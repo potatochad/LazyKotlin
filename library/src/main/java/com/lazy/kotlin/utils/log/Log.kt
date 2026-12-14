@@ -89,7 +89,7 @@ fun folder(folderName: String): File {
 }
 
 
-fun getMyAppLogs(add: (String) -> Unit) = appScope.launch {
+fun getMyAppLogs(add: (String) -> Unit) = CoroutineScope(Dispatchers.Main).launch {
     withContext(Dispatchers.IO) {
         val pid = android.os.Process.myPid()
         val reader = Runtime.getRuntime()
@@ -109,7 +109,7 @@ fun getMyAppLogs(add: (String) -> Unit) = appScope.launch {
             if (last == s && "[bad]" !in s) return@forEachLine
 
             last = s
-            appScope.launch { add(s) }
+            withContext(Dispatchers.Main) { add(s) }
         }
     }
 }
