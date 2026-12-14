@@ -81,7 +81,7 @@ class VlogTimer(val name: String = "") {
     }
 }
 
-fun folder(folderName: String): File {
+internal fun folder(folderName: String): File {
     val folder = File(App.filesDir, folderName)
     if (!folder.exists()) {
         folder.mkdirs()
