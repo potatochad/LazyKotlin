@@ -90,6 +90,32 @@ fun folder(folderName: String): File {
 
 
 /*
+
+fun getMyAppLogs(add: (String) -> Unit) = appScope.launch {
+    withContext(Dispatchers.IO) {
+        val pid = android.os.Process.myPid()
+        val reader = Runtime.getRuntime()
+            .exec("logcat --pid=$pid *:W")
+            .inputStream.bufferedReader()
+
+        var last = ""
+
+        reader.forEachLine { line ->
+            val s = line.replace(
+                Regex("""^\d{2}-\d{2}\s+|\s+\d+\s+\d+\s+"""), " "
+            ).takeLast(3000)
+
+            if ("ApkAssets: Deleting" in s) return@forEachLine
+            if ("WindowOnBackDispatcher" in s) return@forEachLine
+            if (" W " in s) return@forEachLine
+            if (last == s && "[bad]" !in s) return@forEachLine
+
+            last = s
+            appScope.launch { add(s) }
+        }
+    }
+}
+
 fun getMyAppLogs() {
 	val main = Handler(Looper.getMainLooper())
 
