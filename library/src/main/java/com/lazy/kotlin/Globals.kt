@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.core.view.*
 import kotlinx.coroutines.*
 import java.lang.ref.WeakReference
+import com.lazy.kotlin.utils.log.*
 
 
 lateinit var App: Context
