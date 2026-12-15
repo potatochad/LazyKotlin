@@ -65,23 +65,56 @@ class NavSetup {
     }
 }
 
+
 private var graph = NavSetup()
+private var graphError by mutableStateOf("")
 
 // Register screens from anywhere
 fun NavGraph(setup: NavSetup.() -> Unit) {
-    graph = NavSetup().apply(setup)
-}
-
-// Display navigation inside Compose
-@Composable
-fun NavScreen(nav: Nav = AppNav) {
-    NavHost(
-        navController = nav,
-        startDestination = graph.start
-    ) {
-        graph.build(this)
+    try {
+        graph = NavSetup().apply(setup)
+        graphError = ""
+    } catch (e: Throwable) {
+        graphError = e.stackTraceToString()
     }
 }
+
+// Display navigation
+@Composable
+fun NavScreen(nav: Nav = AppNav) {
+    val error = graphError
+
+    if (error.isNotEmpty()) {
+        NavError(error)
+    } else if (graph.start.isEmpty()) {
+        NavError("No default screen registered!\n\nUse default(\"Main\") { Main() }")
+    } else {
+        NavHost(
+            navController = nav,
+            startDestination = graph.start
+        ) {
+            graph.build(this)
+        }
+    }
+}
+
+// White error screen
+@Composable
+private fun NavError(error: Str) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(Color.White)
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp)
+    ) {
+        BasicText(
+            text = "NAVIGATION ERROR\n\n$error",
+            color = Color.Black
+        )
+    }
+}
+
 
 fun navBack() {
     AppNav.popBackStack()
@@ -108,3 +141,7 @@ fun goTo(route: Str) {
 fun pop(route: Str) {
     AppNav.navigate(route)
 }
+
+
+
+
