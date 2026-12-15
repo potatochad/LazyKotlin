@@ -15,7 +15,7 @@ import androidx.navigation.*
 import androidx.navigation.compose.*
 import androidx.annotation.RequiresApi
 
-/*
+
 typealias Nav = NavHostController
 typealias NavBuilder = NavHostController
 
@@ -61,4 +61,3 @@ fun NavGraphBuilder.popup(txt: Str, UI: ui_<NavBackStackEntry>) {
     dialog(txt){ UI(it) }
 }
 
-*/
