@@ -77,11 +77,12 @@ inline fun <reified T> NavBackStackEntry.url(key: Str): T? {
 
 var AppNavUrlChanged by mState(no)
 
+
 fun goTo(route: Str) {
-    Do {
+    scope.launch {
         AppNavUrlChanged = yes
         AppNav.navigate(route)
-        wait(1000)
+        delay(1000)
         AppNavUrlChanged = no
     }
 }
