@@ -17,20 +17,54 @@ import androidx.annotation.RequiresApi
 
 
 typealias Nav = NavHostController
-typealias NavBuilder = NavHostController
+typealias NavBuilder = NavGraphBuilder
+typealias NavUI = @Composable (NavBackStackEntry) -> Unit
 
-@RequiresApi(Build.VERSION_CODES.O)
-@Composable
-fun NavGraph(navController: NavHostController) {
-    NavHost(
-		navController = navController, 
-		startDestination = defaultScreen
-	) {
-        ScreenNav()
+class NavSetup {
+    var start = ""
+    private val screens = mutableListOf<NavGraphBuilder.() -> Unit>()
+
+    fun default(route: Str, UI: NavUI) {
+        start = route
+        url(route, UI)
+    }
+
+    fun url(route: Str, UI: NavUI) {
+        screens.add {
+            composable(route) { UI(it) }
+        }
+    }
+
+    fun popup(route: Str, UI: NavUI) {
+        screens.add {
+            dialog(route) { UI(it) }
+        }
+    }
+
+    internal fun build(nav: NavGraphBuilder) {
+        check(start.isNotEmpty()) { "Set a default screen first!" }
+        screens.forEach { it(nav) }
     }
 }
 
-fun navBack() { AppNav.popBackStack() }
+@Composable
+fun NavGraph(
+    navController: Nav = AppNav,
+    setup: NavSetup.() -> Unit
+) {
+    val graph = NavSetup().apply(setup)
+
+    NavHost(
+        navController = navController,
+        startDestination = graph.start
+    ) {
+        graph.build(this)
+    }
+}
+
+fun navBack() {
+    AppNav.popBackStack()
+}
 
 inline fun <reified T> NavBackStackEntry.url(key: Str): T? {
     val v = arguments?.get(key)
@@ -38,26 +72,20 @@ inline fun <reified T> NavBackStackEntry.url(key: Str): T? {
     return v as? T
 }
 
-
-
 var AppNavUrlChanged by mState(no)
-fun goTo(route: Str){ 
+
+fun goTo(route: Str) {
     Do {
         AppNavUrlChanged = yes
-		AppNav.navigate(route) 
-
-		wait(1000)
-		AppNavUrlChanged = no
-	}
-}
-fun pop(route: Str){ 
-   AppNav.navigate(route) 
+        AppNav.navigate(route)
+        wait(1000)
+        AppNavUrlChanged = no
+    }
 }
 
-fun NavGraphBuilder.url(txt: Str, UI: ui_<NavBackStackEntry>) {
-    composable(txt) { UI(it) }
+fun pop(route: Str) {
+    AppNav.navigate(route)
 }
-fun NavGraphBuilder.popup(txt: Str, UI: ui_<NavBackStackEntry>) {
-    dialog(txt){ UI(it) }
-}
+
+
 
