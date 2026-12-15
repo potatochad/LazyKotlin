@@ -5,8 +5,9 @@ NavGraph {
     popup("AllowAppUsage") { AllowAppUsage() }
 }
 
-@Composable
-fun App() {
+
+....
+setContent{
     NavScreen()
 }
 
