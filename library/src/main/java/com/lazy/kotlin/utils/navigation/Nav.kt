@@ -74,37 +74,30 @@ class NavSetup {
 }
 
 
-private var graph by mutableStateOf(NavSetup())
-private var graphError by mutableStateOf("")
-
-// Register screens from anywhere
-fun NavGraph(setup: NavSetup.() -> Unit) {
-    try {
-        graph = NavSetup().apply(setup)
-        graphError = ""
-    } catch (e: Throwable) {
-        graphError = e.stackTraceToString()
-    }
-}
-
-// Display navigation
+// Navigation
 @Composable
-fun NavScreen(nav: Nav = AppNav) {
-    var ready by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        while (graph.start.isEmpty() && graphError.isEmpty()) {
-            delay(100)
-        }
-        ready = true
+fun NavScreen(
+    nav: Nav = AppNav,
+    setup: NavSetup.() -> Unit
+) {
+    val result = remember {
+        runCatching { NavSetup().apply(setup) }
     }
 
-    if (!ready) {
-        Box(Modifier.fillMaxSize())
-    } else if (graphError.isNotEmpty()) {
-        NavError(graphError)
-    } else {
-        NavHost(
+    val graph = result.getOrNull()
+
+    when {
+        result.isFailure -> NavError(
+            result.exceptionOrNull()?.stackTraceToString() ?: "Unknown error"
+        )
+        
+        graph == null -> NavError("Navigation setup failed!: null")
+       
+        graph.start.isEmpty() -> NavError(
+            "No default screen registered!\n\nUse default(\"Main\") { Main() }"
+        )
+
+        else -> NavHost(
             navController = nav,
             startDestination = graph.start
         ) {
@@ -129,6 +122,7 @@ private fun NavError(error: Str) {
         )
     }
 }
+
 
 
 fun navBack() {
