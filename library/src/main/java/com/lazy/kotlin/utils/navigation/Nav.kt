@@ -74,7 +74,7 @@ class NavSetup {
 }
 
 
-private var graph = NavSetup()
+private var graph by mutableStateOf(NavSetup())
 private var graphError by mutableStateOf("")
 
 // Register screens from anywhere
@@ -90,12 +90,19 @@ fun NavGraph(setup: NavSetup.() -> Unit) {
 // Display navigation
 @Composable
 fun NavScreen(nav: Nav = AppNav) {
-    val error = graphError
+    var ready by remember { mutableStateOf(false) }
 
-    if (error.isNotEmpty()) {
-        NavError(error)
-    } else if (graph.start.isEmpty()) {
-        NavError("No default screen registered!\n\nUse default(\"Main\") { Main() }")
+    LaunchedEffect(Unit) {
+        while (graph.start.isEmpty() && graphError.isEmpty()) {
+            delay(100)
+        }
+        ready = true
+    }
+
+    if (!ready) {
+        Box(Modifier.fillMaxSize())
+    } else if (graphError.isNotEmpty()) {
+        NavError(graphError)
     } else {
         NavHost(
             navController = nav,
