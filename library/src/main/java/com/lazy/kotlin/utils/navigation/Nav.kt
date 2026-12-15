@@ -1,14 +1,10 @@
 /*
-NavGraph {
-    default("Main") { Main() }
-    url("Settings") { Settings() }
-    popup("AllowAppUsage") { AllowAppUsage() }
-}
-
-
-....
 setContent{
-    NavScreen()
+    NavScreen {
+        default("Main") { Main() }
+        url("Settings") { Settings() }
+        popup("AllowAppUsage") { AllowAppUsage() }
+    }
 }
 
 goTo("Settings")
