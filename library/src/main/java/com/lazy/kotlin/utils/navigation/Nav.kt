@@ -21,10 +21,10 @@ typealias NavBuilder = NavHostController
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun MyNavGraph(navController: NavHostController) {
+fun NavGraph(navController: NavHostController) {
     NavHost(
 		navController = navController, 
-		startDestination = if (Bar.appCrashed) "LogsScreen" else defaultScreen
+		startDestination = defaultScreen
 	) {
         ScreenNav()
     }
