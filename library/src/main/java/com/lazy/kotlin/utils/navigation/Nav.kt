@@ -40,7 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.background
-
+import androidx.compose.material3.Text
 
 typealias Nav = NavHostController
 typealias NavBuilder = NavGraphBuilder
@@ -116,7 +116,7 @@ private fun NavError(error: Str) {
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        BasicText(
+        Text(
             text = "NAVIGATION ERROR\n\n$error",
             color = Color.Black
         )
