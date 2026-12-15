@@ -1,4 +1,4 @@
-> A dependency held together by questionable naming, custom helpers and pure stubbornness. And somehow, it works.
+> A dependency held together by questionable naming, custom helpers and pure stubbornness.
 >
 > — LazyKotlin
 
