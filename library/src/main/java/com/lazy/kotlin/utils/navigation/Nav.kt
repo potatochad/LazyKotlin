@@ -1,3 +1,18 @@
+/*
+NavGraph {
+    default("Main") { Main() }
+    url("Settings") { Settings() }
+    popup("AllowAppUsage") { AllowAppUsage() }
+}
+
+@Composable
+fun App() {
+    NavScreen()
+}
+
+goTo("Settings")
+navBack()
+*/
 package com.lazy.kotlin.utils.navigation 
 
 import com.lazy.kotlin.utils.apps.*
