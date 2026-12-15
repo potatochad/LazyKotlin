@@ -47,15 +47,18 @@ class NavSetup {
     }
 }
 
-@Composable
-fun NavGraph(
-    navController: Nav = AppNav,
-    setup: NavSetup.() -> Unit
-) {
-    val graph = NavSetup().apply(setup)
+private var graph = NavSetup()
 
+// Register screens from anywhere
+fun NavGraph(setup: NavSetup.() -> Unit) {
+    graph = NavSetup().apply(setup)
+}
+
+// Display navigation inside Compose
+@Composable
+fun NavScreen(nav: Nav = AppNav) {
     NavHost(
-        navController = navController,
+        navController = nav,
         startDestination = graph.start
     ) {
         graph.build(this)
@@ -86,6 +89,3 @@ fun goTo(route: Str) {
 fun pop(route: Str) {
     AppNav.navigate(route)
 }
-
-
-
