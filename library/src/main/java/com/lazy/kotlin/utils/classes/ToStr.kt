@@ -7,7 +7,7 @@ import android.util.*
 import kotlin.collections.*
 import kotlin.reflect.full.*
 import com.google.android.gms.maps.model.*
-
+import com.lazy.kotlin.utils.*
 
 fun toStr(it: Any?): Str = when (it) {
     is Str -> it
