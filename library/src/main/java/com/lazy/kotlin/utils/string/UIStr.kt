@@ -16,7 +16,7 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.DrawStyle
 import androidx.compose.ui.text.intl.LocaleList
 
-/*
+
 typealias UIStr = AnnotatedString
 typealias UIStrBuilder = AnnotatedString.Builder
 typealias StrStyle = SpanStyle
@@ -222,4 +222,3 @@ fun UIStr.locale(x: LocaleList?) = sty { locale(x) }
 fun UIStr.platform(x: PlatformSpanStyle?) = sty { platform(x) }
 
 
-*/
