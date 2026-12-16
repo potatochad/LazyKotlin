@@ -162,6 +162,7 @@ fun Str.splitStr(action: DoStr) {
 }
 
 
+/*
 @Composable
 fun Str.wordsFit(
     maxWidthPx: Float,
@@ -221,5 +222,5 @@ fun TextMeasurer.s(text: UIStr): IntSize {
         style = text.textStyle
     ).size
 }
-
+*/
 
