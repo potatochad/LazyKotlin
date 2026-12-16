@@ -8,7 +8,7 @@ import kotlin.collections.*
 import kotlin.reflect.full.*
 import com.google.android.gms.maps.model.*
 
-/*
+
 fun toStr(it: Any?): Str = when (it) {
     is Str -> it
     is UIStr -> it.text
@@ -114,4 +114,3 @@ fun toListStr(it: Any?): ListStr = when (it) {
 
 
 
-*/
