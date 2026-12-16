@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.foundation.gestures.*
 import androidx.compose.foundation.lazy.*
 
-/*
+
 var Scroll.it: Int
     get() = this.value
     set(value) {
@@ -99,4 +99,4 @@ fun r_Scroll() = rememberScrollState()
 @Composable
 fun LazyList() = rememberLazyListState()
 
-*/
+
