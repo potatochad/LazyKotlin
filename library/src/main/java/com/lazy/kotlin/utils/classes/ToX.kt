@@ -210,8 +210,6 @@ fun toMStateStr(what: Any?): mStateStr = when {
 
 
 
-
-/*
 fun Any.toMeters(
     cameraState: CameraPositionState,
     density: Float = AppDensity
@@ -222,9 +220,8 @@ fun Any.toMeters(
     val pixels = toF(this) * density
     return pixels * metersPerPixel
 }
-*/
 
-/*
+
 fun toHumanReadableAmountWritten(n: Int): Str {
     val l = 50
     val s = 20
@@ -245,13 +242,9 @@ fun toHumanReadableAmountWritten(n: Int): Str {
 
     return Str(*parts.take(2).toTypedArray())
 }
-*/
 
-/*
 
 fun toUIStr(it: Any?): UIStr = when (it) {
     is UIStr -> it
     else -> UIStr(toStr(it))
 }
-
-*/
