@@ -60,7 +60,7 @@ fun ComplexTypeToStr(value: Any?): Str {
 
 
     if (value == null) return "null"
-    if (value.isArray()) return arrayToStr(value)
+    if (value.isArray) return arrayToStr(value)
 
     when (value) {
         is List<*> -> return listToStr(value)
