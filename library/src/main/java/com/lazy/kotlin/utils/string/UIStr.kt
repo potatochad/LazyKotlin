@@ -33,6 +33,9 @@ fun UIStrBuilder.add(text: Char) = append(text)
 fun UIStrBuilder.add(text: Str) = append(text)
 fun UIStrBuilder.add(text: UIStr) = append(text)
 
+
+/*
+
 fun UIStr(vararg parts: Any): UIStr = makeUIStr {
     parts.forEach { add(toUIStr(it)) }
 }
@@ -222,3 +225,4 @@ fun UIStr.locale(x: LocaleList?) = sty { locale(x) }
 fun UIStr.platform(x: PlatformSpanStyle?) = sty { platform(x) }
 
 
+*/
