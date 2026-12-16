@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.*
 
-/*
+
 fun Str.startsWithAny(vararg values: Str) =
     values.any { startsWith(it) }
 
@@ -38,7 +38,7 @@ val Str.size get() = length
 fun Str.last(n: Int): Str = this.takeLast(n)
 fun Str.fromTo(start: Int, end: Int = this.size) = this.substring(start, end)
 
-
+/*
 fun Str(vararg parts: Any?): Str {
     return buildString {
         parts.forEach {
