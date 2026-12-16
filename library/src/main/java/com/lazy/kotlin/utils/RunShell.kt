@@ -2,7 +2,7 @@ package com.lazy.kotlin.utils
 
 import java.io.*
 import java.util.concurrent.CopyOnWriteArrayList
-
+import com.lazy.kotlin.utils.string.*
 
 object LinuxCore {
 
