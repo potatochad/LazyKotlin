@@ -5,7 +5,6 @@ import kotlin.collections.*
 import androidx.compose.runtime.getValue
 import com.lazy.kotlin.utils.*
 
-/*
 
 class By<T>(value: T){
 	var it by mState(value)
@@ -75,4 +74,3 @@ fun <T> By<T>.onFirstGetOrSet(
 
 
 
-*/
