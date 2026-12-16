@@ -38,7 +38,7 @@ val Str.size get() = length
 fun Str.last(n: Int): Str = this.takeLast(n)
 fun Str.fromTo(start: Int, end: Int = this.size) = this.substring(start, end)
 
-/*
+
 fun Str(vararg parts: Any?): Str {
     return buildString {
         parts.forEach {
@@ -222,4 +222,4 @@ fun TextMeasurer.s(text: UIStr): IntSize {
     ).size
 }
 
-*/
+
