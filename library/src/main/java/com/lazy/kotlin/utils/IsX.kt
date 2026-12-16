@@ -3,6 +3,12 @@ package com.lazy.kotlin.utils
 import com.lazy.kotlin.*
 
 
+
+val Any.isArray: Boolean
+    get() = javaClass.isArray
+
+
+
 fun isString(clazz: Class<*>) =
     clazz == String::class.java
 
