@@ -9,7 +9,7 @@ import com.lazy.kotlin.utils.*
 import kotlinx.coroutines.*
 import kotlin.collections.*
 
-/*
+
 class VarInfoWorker(val varsStr: Str){
 	private var dumbVars = MapVarInfo()
 	var map = MapVarInfo()
@@ -224,4 +224,3 @@ class MapVarInfo {
 
 
 
-*/
