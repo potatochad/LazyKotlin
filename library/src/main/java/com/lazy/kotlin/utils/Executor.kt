@@ -229,7 +229,7 @@ fun wait(x: Any = 20, Do: Wait) {
 
 suspend fun wait(x: Any = 20) { delay(toL(x)) }
 
-/*
+
 class LazyBatch(
     val update: Do,
     val delay: Long = 50
@@ -271,7 +271,7 @@ class LazyBatch(
         pending.forEach { it() }
     }
 }
-*/
+
 
 
 inline fun check(
