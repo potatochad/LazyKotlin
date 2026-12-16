@@ -3,7 +3,7 @@ package com.lazy.kotlin.utils.classes
 import com.lazy.kotlin.*
 import com.lazy.kotlin.utils.*
 
-/*
+
 fun StrToClass(type: Str): Class<*>? {
     return when {
         type == "java.lang.String" -> String::class.java
@@ -23,4 +23,3 @@ fun StrToClass(type: Str): Class<*>? {
 }
 
 
-*/
