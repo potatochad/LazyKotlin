@@ -9,6 +9,9 @@ import kotlin.reflect.full.*
 import com.google.android.gms.maps.model.*
 import com.lazy.kotlin.utils.*
 
+val Any.isArray: Boolean
+    get() = javaClass.isArray
+
 fun toStr(it: Any?): Str = when (it) {
     is Str -> it
     is UIStr -> it.text
