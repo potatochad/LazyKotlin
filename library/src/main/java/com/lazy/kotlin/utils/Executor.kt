@@ -185,7 +185,7 @@ fun <T> runHeavyTask(
 
 
 
-/*
+
 fun Each(
 	s: Any = 1000,
     condition: () -> Bool = { yes },
@@ -309,6 +309,5 @@ fun NoLag(onError: Str = "noLag error", Do: Wait) {
     }
 }
 
-*/
 
 
