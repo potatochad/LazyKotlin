@@ -14,7 +14,6 @@ import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.ui.*
 import kotlin.reflect.KClass
 
-/*
 
 //KCLAAS WITH
 fun LazyIntent(service: KClass<out Service>) = Intent(App, service.java)                       
@@ -73,7 +72,7 @@ fun <T : Any> SystemService(type: KClass<T>): T? =
 
 
 
-*/
+
 
 
 
