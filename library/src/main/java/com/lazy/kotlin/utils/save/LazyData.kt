@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.*
 import kotlin.properties.*
 import org.json.JSONObject
 
-/*
+
 fun Id() = UUID.randomUUID().toString()
 
 //basic data (‼️Dont change storage location)
@@ -255,5 +255,5 @@ class synch<T>(initial: T, var onChange: (T) -> Unit) : ReadWriteProperty<Any?, 
 }
 
 
-*/
+
     
