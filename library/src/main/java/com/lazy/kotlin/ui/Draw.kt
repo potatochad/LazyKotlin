@@ -16,8 +16,6 @@ import androidx.compose.ui.unit.*
 
 
 
-/*
-
 
 fun DrawScope.drawTriangle(
     x: Float,
@@ -126,4 +124,4 @@ fun drawSlider(
 }
 
 
-*/
+
