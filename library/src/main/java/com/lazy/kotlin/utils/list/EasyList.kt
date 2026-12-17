@@ -7,7 +7,6 @@ import kotlin.collections.*
 import androidx.compose.runtime.Composable
 
 
-/*
 abstract class EasyListExtra<T>(
     items: Iterable<T>
 ) : Iterable<T> {
@@ -170,4 +169,3 @@ fun <T, L : EasyListExtra<T>> L.onAddAll(
 }
 
 
-*/
