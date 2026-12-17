@@ -316,7 +316,6 @@ class OneWorker {
 
 
 //TRICKY CODE
-/*
 
 // ✴️ PERMISSION RENAMESSS
 fun startActivity(intent: Intent) {
@@ -519,5 +518,5 @@ fun ComposeCanBeTiny(ui: ui) {
 	}
 }
 
-*/
+
 
