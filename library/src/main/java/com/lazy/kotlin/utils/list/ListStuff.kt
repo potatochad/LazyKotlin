@@ -14,7 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import kotlinx.serialization.*
 
-/*
+
 inline fun <T, R : Comparable<R>> Iterable<T>.max(selector: (T) -> R): R? =
     maxOfOrNull(selector)
 
@@ -169,4 +169,3 @@ val Any.className: Str
 
 
 
-*/
