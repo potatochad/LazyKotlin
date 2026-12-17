@@ -28,12 +28,14 @@ fun now() = System.currentTimeMillis()
 fun currentDate(): Str = LocalDate.now().toString()
 fun TimeMillis() = System.currentTimeMillis()
 
+var lastDate by s("")
+
 fun isNewDay(): Bool {
-	if (Bar.lastDate == "") { Bar.lastDate = "${LocalDate.now()}"}
+	if (lastDate == "") { lastDate = "${LocalDate.now()}"}
 	
 	val today = "${LocalDate.now()}"
-	if (today != Bar.lastDate) {
-		Bar.lastDate = today
+	if (today != lastDate) {
+		lastDate = today
 		return yes
 	}
 	return no
@@ -41,7 +43,7 @@ fun isNewDay(): Bool {
 
 @Composable
 fun taskDueToday(x: Schedule): Bool {
-	var date = Bar.lastDate //"${LocalDate.now()}"
+	var date = lastDate //"${LocalDate.now()}"
 	val todayWeekDay = toWeekDay(date) // "MO", "TU", etc.
 	
 	var show by r(no)
