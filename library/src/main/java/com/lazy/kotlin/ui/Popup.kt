@@ -19,7 +19,7 @@ import android.content.*
 import android.provider.*
 
 
-/*
+
 @Composable
 fun DarkBackground(onDismiss: Do = {}){
 	Popup(
@@ -67,4 +67,4 @@ fun AllowAppUsage() {
     )
 }
 
-*/
+
