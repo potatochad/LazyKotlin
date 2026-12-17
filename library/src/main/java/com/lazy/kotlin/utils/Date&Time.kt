@@ -23,7 +23,7 @@ fun Time(s: Int, pattern: Str = "HH:MM:SS"): Str {
 }
 
 
-/*
+
 fun now() = System.currentTimeMillis()
 fun TimeMillis() = System.currentTimeMillis()
 
@@ -73,4 +73,4 @@ data class Schedule(
     var startDate: Str = Bar.lastDate, // 2020-11-29
 )
 
-*/
+
