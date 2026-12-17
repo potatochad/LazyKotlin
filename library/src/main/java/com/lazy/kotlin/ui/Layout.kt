@@ -46,7 +46,7 @@ import com.google.maps.android.compose.*
 import kotlin.math.*
 import androidx.compose.ui.zIndex
 
-/*
+
 @Composable
 fun Center(ui: uiColumn){
 	LazzyColumn(Mod.maxS().center) { ui() }
@@ -98,5 +98,3 @@ fun RowScope.Weight(ui: uiRow){
 	}
 }
 
-
-*/
