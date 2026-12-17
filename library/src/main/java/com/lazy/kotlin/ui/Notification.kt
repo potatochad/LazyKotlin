@@ -154,6 +154,9 @@ private class MediaUI(
 }
 private fun MediaPlayer() = ExoPlayer.Builder(App).build()
 
+
+/*
+
 class LazyMediaController {
     var media: MediaController? = null
         private set
@@ -263,4 +266,4 @@ class MediaNotification : MediaNotificationController() {
 }
 
 
-
+*/
