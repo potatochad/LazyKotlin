@@ -78,7 +78,7 @@ fun Mod.canFocus(): Mod = composed {
 }
 
 
-/*
+
 class InputField(
     a: Str = "",
     private val UIStrOn: Bool = yes,
@@ -139,10 +139,8 @@ class InputField(
     fun size(x: TextUnit): InputField{ UIStr.size(x); return this }
 	*/
 }
-*/
 
 
-/*
 fun FixedInputScroll(
     text: TextFieldValue,
     done: mState_<Bool>,
@@ -164,4 +162,5 @@ fun FixedInputScroll(
 	}
 }
 
-*/
+
+
