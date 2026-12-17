@@ -33,7 +33,7 @@ object Device {
     }
 }
 
-/*
+
 @Composable
 fun StatusBarHeight(): Int {
     val insets = WindowInsets.statusBars.asPaddingValues()
@@ -148,4 +148,4 @@ fun DeviceGray(amount: Float) {
 }
 
 
-*/
+
