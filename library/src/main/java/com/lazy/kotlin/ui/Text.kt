@@ -9,8 +9,6 @@ import androidx.compose.runtime.Composable
 
 
 /*
-
-/*
 Text(
     text: String,
     modifier: Modifier = Modifier,
@@ -52,4 +50,4 @@ fun LogTxt(
     Do(style)
 }
 
-*/
+
