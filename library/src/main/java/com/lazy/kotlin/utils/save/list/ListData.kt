@@ -9,7 +9,7 @@ import com.lazy.kotlin.utils.classes.*
 import android.content.*
 import kotlin.collections.*
 
-/*
+
 //‼️ Fix the naming, its confusing
 //idItem -> varsId
 //listName -> varsName
@@ -85,5 +85,5 @@ class ListData(val listName: Str) {
 
 
 
-*/
+
 	
