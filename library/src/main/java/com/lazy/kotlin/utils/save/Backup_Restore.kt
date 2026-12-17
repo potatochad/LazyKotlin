@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 
 
+/*
 
 fun encrypt(text: Str, key: Int) = text.map { (it.code + key).toChar() }.joinToString("")           
 fun decrypt(text: Str, key: Int) = text.map { (it.code - key).toChar() }.joinToString("")
@@ -109,4 +110,4 @@ fun Restore(show: mStateBool) {
 }
 
 
-
+*/
