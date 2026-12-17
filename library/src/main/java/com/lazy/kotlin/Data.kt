@@ -38,10 +38,10 @@ aka....got some functions in datatools, that though a bit tantrum...
 yea....i cant figure out how fix it or rewire it...(kinda lazy--i made it long ago dont remember what did)
 */
 /*
-object Bar {
+object  {
     
 	var appCrashed by s(no)
-	var lastDate by s("")
+	
 	var leftApp by s(no)
 	var encryptedBackup by s(yes) 
 	var noUninstall by s(no)
