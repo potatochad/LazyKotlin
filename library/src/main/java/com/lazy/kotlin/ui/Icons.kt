@@ -18,7 +18,6 @@ import androidx.compose.ui.res.*
 import kotlinx.coroutines.*
 
 
-/*
 
 typealias icon = ImageVector
 
@@ -326,7 +325,5 @@ object BigIcon {
 
 	
 }
-
-*/
 
 
