@@ -22,10 +22,7 @@ import android.app.admin.DeviceAdminReceiver
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.view.accessibility.AccessibilityManager
 
-/*
 
-class MyAdminReceiver : DeviceAdminReceiver()
-	
 
 object Permission {
     val writeSecureSettings = "android.permission.WRITE_SECURE_SETTINGS"
@@ -293,7 +290,6 @@ fun Android8OrAbove(Do: Do) {
     }
 }
 
-*/
 
 
 
