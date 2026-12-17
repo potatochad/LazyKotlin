@@ -93,9 +93,6 @@ import java.util.logging.*
 
 
 
-/*
-
-
 //! ONLY use this for notifications
 //it has id manager and can be easily messed up
 class LazyNotification(
@@ -266,4 +263,4 @@ class MediaNotification : MediaNotificationController() {
 }
 
 
-*/
+
