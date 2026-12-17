@@ -38,7 +38,7 @@ import androidx.compose.animation.*
         disabledInactiveTickColor: Color = Color.Unspecified,
     ): SliderColors =*/
 
-/*
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BasicSlider(
@@ -301,4 +301,3 @@ fun BtnFloating(
 
 
 
-*/
