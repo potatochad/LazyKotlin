@@ -169,8 +169,11 @@ object Permission {
 
         return false
 	}
-	fun deviceAdmin(onGranted: Do = {}): Bool {
-		val receiver = ComponentName(App, MyAdminReceiver::class.java)
+	fun deviceAdmin(
+		receiverClass: Class<out DeviceAdminReceiver>,
+		onGranted: Do = {}
+	): Bool {
+		val receiver = ComponentName(App, receiverClass)
 		val dpm = App.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
 		val isActive = dpm.isAdminActive(receiver)
 
