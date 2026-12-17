@@ -25,6 +25,7 @@ fun Time(s: Int, pattern: Str = "HH:MM:SS"): Str {
 
 
 fun now() = System.currentTimeMillis()
+fun currentDate(): Str = LocalDate.now().toString()
 fun TimeMillis() = System.currentTimeMillis()
 
 fun isNewDay(): Bool {
@@ -70,7 +71,7 @@ data class Schedule(
     var type: Str = "", // WEEKLY MONTHLY YEARLY CUSTOM
     var every: Int = 1, // every 1 day, every 2 weeks
     var daysOfWeek: Str = "MO TU WE TH FR SA SU", // only for weekly: MO TU WE TH FR SA SU   
-    var startDate: Str = Bar.lastDate, // 2020-11-29
+    var startDate: Str = currentDate(), // 2020-11-29
 )
 
 
