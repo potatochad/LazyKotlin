@@ -12,7 +12,7 @@ import kotlin.collections.*
 import java.util.*
 
 
-/*
+
 fun TodayAppUsage(packageName: Str): Int {
     val end = System.currentTimeMillis()
     val cal = Calendar.getInstance().apply {
@@ -102,4 +102,4 @@ fun AppIcon(packageName: Str?): Drawable? {
         App.getDrawable(android.R.drawable.sym_def_app_icon)
     }
 }
-*/
+
