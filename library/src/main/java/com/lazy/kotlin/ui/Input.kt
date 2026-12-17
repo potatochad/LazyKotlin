@@ -21,7 +21,7 @@ import androidx.compose.ui.focus.*
 import androidx.compose.ui.text.*
 
 
-/*
+
 @Suppress("UNCHECKED_CAST")
 
 @Composable
@@ -194,5 +194,4 @@ fun RowScope.LongInput(value: Any?, mod: Mod = Mod, maxLetters: Int = 40, onActi
 }
 
 
-*/
 	
