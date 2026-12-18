@@ -138,9 +138,6 @@ fun BigIcon(
 	)
 }
 
-val myAppRes: Int = R.drawable.baseline_radar_24
-
-
 
 object Icon {
 	@Composable
