@@ -6,6 +6,7 @@ import com.lazy.kotlin.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import java.time.LocalDate
+import com.lazy.kotlin.utils.save.*
 
 
 fun Time(s: Int, pattern: Str = "HH:MM:SS"): Str {
