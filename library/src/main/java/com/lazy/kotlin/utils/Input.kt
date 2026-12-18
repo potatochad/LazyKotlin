@@ -125,7 +125,6 @@ class InputField(
     }
 
 
-	/*
     fun bold(): InputField{ UIStr.bold(); return this }   
     fun gold(): InputField{ UIStr.gold(); return this }
     fun green(): InputField{ UIStr.green(); return this }
@@ -137,7 +136,6 @@ class InputField(
     fun size(x: Int): InputField{ UIStr.size(x); return this }
     fun size(x: Float): InputField{ UIStr.size(x); return this }
     fun size(x: TextUnit): InputField{ UIStr.size(x); return this }
-	*/
 }
 
 
