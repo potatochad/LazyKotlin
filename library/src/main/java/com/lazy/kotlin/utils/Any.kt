@@ -393,6 +393,7 @@ fun DatePickerState.date(date: Any?) {
     this.selectedDateMillis = toLocalDate(date).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 fun DatePickerState.goTo(date: Any?) {
     var date2 = toLocalDate(date)
     val millis = YearMonth.of(date2.year, date2.monthValue)
