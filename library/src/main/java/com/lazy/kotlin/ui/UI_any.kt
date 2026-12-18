@@ -20,7 +20,6 @@ import androidx.compose.ui.graphics.drawscope.*
 import com.lazy.kotlin.*
 
 
-
 @Composable 
 fun RuleCard(
     txt: Str,
