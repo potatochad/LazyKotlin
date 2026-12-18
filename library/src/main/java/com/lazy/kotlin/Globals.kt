@@ -27,7 +27,6 @@ lateinit var AppNav: NavHostController
 
 var AppH by mState(0.dp)
 var AppW by mState(0.dp)
-var AppLazyH by mState(0.dp)
 var AppDensity by mState(0f)
 internal var AppLazyH by mState(0.dp)
 
