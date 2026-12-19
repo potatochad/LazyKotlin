@@ -9,7 +9,4 @@
 <details>
 <summary>Instructions for an AI</summary>
 
-Some instructions here.
-
-```kotlin
 LazyKotlin.Init(app)
