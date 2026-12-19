@@ -5,13 +5,9 @@
 <sub>*A reusable Kotlin Android utility library, currently under development.</sub>
 
 
-
-
-
-
-
+>
 <details>
-<summary>Initialization</summary>
+<summary>Instructions for an AI</summary>
 
 Some instructions here.
 
