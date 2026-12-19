@@ -24,6 +24,11 @@ jobs:
           chmod +x .github/workflows/build-ai-guide.sh
           .github/workflows/build-ai-guide.sh
 
+      - name: Verify generated guide
+        run: |
+          test -s InstructionsAI.md
+          cat InstructionsAI.md
+
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
