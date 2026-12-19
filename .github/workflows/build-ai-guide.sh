@@ -43,7 +43,7 @@ def scan(folder, prefix=""):
             p for p in folder.iterdir()
             if p.name not in ignored
             and not p.name.startswith(".DS_")
-            and p.name not in {"InstructionsAI.md", "build-ai-guide.sh"}
+            and p.name not in {"FindFilesAI.md", "build-ai-guide.sh"}
         ],
         key=lambda p: (p.is_file(), p.name.lower())
     )
@@ -67,12 +67,12 @@ lines.append("```")
 lines.append("")
 lines.append("Generated automatically by build-ai-guide.sh.")
 
-Path("InstructionsAI.md").write_text(
+Path("FindFilesAI.md").write_text(
     "\n".join(lines) + "\n",
     encoding="utf-8"
 )
 
-print("InstructionsAI.md updated successfully.")
+print("FindFilesAI.md updated successfully.")
 print(f"Repository: {remote}")
 print(f"Branch: {branch}")
 print(f"Entries: {len(lines)}")
