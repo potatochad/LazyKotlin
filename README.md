@@ -6,17 +6,30 @@
 
 
 
+
+
 <details>
 <summary>Instructions for an AI</summary>
 
-INITIALIZATION (MANDATORY)
+**MANDATORY: Read the [repository guide](https://github.com/potatochad/LazyKotlin/blob/main/FindFilesAI.md) first.**
 
-Most LazyKotlin functionality depends on initialization. Always initialize before using the library.
+Use it to locate and inspect relevant source files before using LazyKotlin. Never guess API names, parameters or behaviour.
 
-1. `LazyKotlin.Init(app)` — Call once in the Application class `onCreate()`. Initializes global context, package name, coroutine scopes, worker, crash logging and activity lifecycle tracking.
+**UI REQUIREMENTS**
+- Prefer LazyKotlin's `/ui` components and utilities for all UI development.
+- Inspect existing components before using standard Compose or Material3 alternatives.
+- Avoid external UI components when LazyKotlin provides equivalent functionality.
 
-2. `LazyKotlin.InitActivity(activity)` — Call in each Activity's `onCreate()`. Initializes activity reference and permission launcher.
+**STORAGE**
+- Do not use LazyKotlin's data-saving functionality for now; it is currently not working.
+- Use temporary in-memory state instead.
 
-3. `LazyKotlin.InitOnSetContent()` — Call inside the root Compose `setContent`. Initializes screen dimensions, density, Compose scope, navigation controller and UI callbacks.
+**INITIALIZATION (MANDATORY)**
 
-Do not assume global variables, scopes, navigation or activity references are initialized before their respective initialization functions.
+1. `LazyKotlin.Init(app)` — Call once in the Application class `onCreate()`.
+2. `LazyKotlin.InitActivity(activity)` — Call in each Activity's `onCreate()`.
+3. `LazyKotlin.InitOnSetContent()` — Call inside the root Compose `setContent`.
+
+Never assume global variables, scopes, navigation or activity references are initialized before their respective initialization functions.
+
+</details>
