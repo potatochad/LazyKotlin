@@ -5,8 +5,18 @@
 <sub>*A reusable Kotlin Android utility library, currently under development.</sub>
 
 
->
+
 <details>
 <summary>Instructions for an AI</summary>
 
-LazyKotlin.Init(app)
+INITIALIZATION (MANDATORY)
+
+Most LazyKotlin functionality depends on initialization. Always initialize before using the library.
+
+1. `LazyKotlin.Init(app)` — Call once in the Application class `onCreate()`. Initializes global context, package name, coroutine scopes, worker, crash logging and activity lifecycle tracking.
+
+2. `LazyKotlin.InitActivity(activity)` — Call in each Activity's `onCreate()`. Initializes activity reference and permission launcher.
+
+3. `LazyKotlin.InitOnSetContent()` — Call inside the root Compose `setContent`. Initializes screen dimensions, density, Compose scope, navigation controller and UI callbacks.
+
+Do not assume global variables, scopes, navigation or activity references are initialized before their respective initialization functions.
