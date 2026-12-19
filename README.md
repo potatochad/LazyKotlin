@@ -11,7 +11,7 @@
 <details>
 <summary>Instructions for an AI</summary>
 
-**MANDATORY: Read the [repository guide](https://github.com/potatochad/LazyKotlin/blob/main/FindFilesAI.md) first.**
+**MANDATORY: Read the [files finder](https://github.com/potatochad/LazyKotlin/blob/main/FindFilesAI.md) first.**
 
 Use it to locate and inspect relevant source files before using LazyKotlin. Never guess API names, parameters or behaviour.
 
