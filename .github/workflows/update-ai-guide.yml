@@ -21,8 +21,8 @@ jobs:
 
       - name: Generate AI Guide
         run: |
-          chmod +x build-ai-guide.sh
-          ./build-ai-guide.sh
+          chmod +x .github/workflows/build-ai-guide.sh
+          .github/workflows/build-ai-guide.sh
 
       - name: Commit changes
         run: |
