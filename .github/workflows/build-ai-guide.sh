@@ -1,28 +1,26 @@
-
 #!/bin/bash
-
 set -e
 
-cd "$(dirname "$0")"
+cd "$(git rev-parse --show-toplevel)"
 
 python3 - <<'PY'
-import os
 import subprocess
 from pathlib import Path
 from urllib.parse import quote
 
-# Get GitHub repository
 remote = subprocess.check_output(
     ["git", "remote", "get-url", "origin"],
     text=True
 ).strip()
 
-remote = remote.removesuffix(".git")
-
 if remote.startswith("git@github.com:"):
     remote = remote.replace("git@github.com:", "https://github.com/")
-elif not remote.startswith("https://github.com/"):
+elif remote.startswith("https://github.com/"):
+    pass
+else:
     raise Exception("GitHub origin not found")
+
+remote = remote.removesuffix(".git")
 
 branch = subprocess.check_output(
     ["git", "branch", "--show-current"],
@@ -31,7 +29,6 @@ branch = subprocess.check_output(
 
 base = f"{remote}/blob/{quote(branch, safe='/')}"
 
-# Folders to ignore
 ignored = {
     ".git", ".gradle", ".idea", ".kotlin",
     "build", "__pycache__", ".DS_Store"
@@ -46,8 +43,7 @@ def scan(folder, prefix=""):
             p for p in folder.iterdir()
             if p.name not in ignored
             and not p.name.startswith(".DS_")
-            and p.name != "InstructionsAI.md"
-            and p.name != "build-ai-guide.sh"
+            and p.name not in {"InstructionsAI.md", "build-ai-guide.sh"}
         ],
         key=lambda p: (p.is_file(), p.name.lower())
     )
@@ -63,9 +59,7 @@ def scan(folder, prefix=""):
         else:
             relative = path.as_posix()
             url = f"{base}/{quote(relative, safe='/')}"
-            lines.append(
-                f"{prefix}{branch_char}[{path.name}]({url})"
-            )
+            lines.append(f"{prefix}{branch_char}[{path.name}]({url})")
 
 lines.append("```text")
 scan(root)
@@ -74,13 +68,13 @@ lines.append("")
 lines.append("Generated automatically by build-ai-guide.sh.")
 
 Path("InstructionsAI.md").write_text(
-    "\n".join(lines),
+    "\n".join(lines) + "\n",
     encoding="utf-8"
 )
 
 print("InstructionsAI.md updated successfully.")
 print(f"Repository: {remote}")
 print(f"Branch: {branch}")
-print(f"Files and folders: {len(lines)}")
+print(f"Entries: {len(lines)}")
 PY
 
