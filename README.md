@@ -1,19 +1,29 @@
-> A dependency held together by questionable naming, custom helpers and pure stubbornness.
+# LazyKotlin
+
+> **WARNING: HEAVILY UNDER DEVELOPMENT**
 >
-> — LazyKotlin
+> This dependency is actively changing. APIs, functionality and internal behaviour may change without notice. Do not assume anything is stable.
+>
+> **Initialization is mandatory.** Missing required initialization calls can cause silent failures, unexpected behaviour or application crashes.
+>
+> Follow the initialization requirements below before using any LazyKotlin functionality.
 
-<sub>*A reusable Kotlin Android utility library, currently under development.</sub>
+## 🔴 INITIALIZATION (MANDATORY)
 
+All three initialization steps are REQUIRED.
 
+1. `LazyKotlin.Init(app)` — Call **once** in the `Application` class `onCreate()`.
+2. `LazyKotlin.InitActivity(activity)` — Call in Activity's` onCreate()`.
+3. `LazyKotlin.InitOnSetContent()` — Call inside the `setContent`.
 
+**Do not skip, delay or assume these calls happen automatically.**
 
-**INITIALIZATION (MANDATORY, red)**
-1. `LazyKotlin.Init(app)` — Call once in the Application class `onCreate()`.
-2. `LazyKotlin.InitActivity(activity)` — Call in each Activity's `onCreate()`.
-3. `LazyKotlin.InitOnSetContent()` — Call inside the root Compose `setContent`.
+Never assume global variables, scopes, navigation or Activity references are initialized before their respective initialization functions have been called.
 
-Never assume global variables, scopes, navigation or activity references are initialized before their respective initialization functions.
+Using functionality before its required initialization may silently fail or crash your application.
 
+## STORAGE
 
-**STORAGE**
-- Do not use LazyKotlin's data-saving functionality for now; it is currently not working.
+ **Currently not working.**
+
+Do not use LazyKotlin's data-saving functionality for now. It is not reliable and may cause data loss or unexpected behaviour.
