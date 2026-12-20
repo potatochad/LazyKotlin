@@ -53,3 +53,10 @@ class AppUI : ComponentActivity() {
 🔴 **Currently not working.**
 
 Do not use LazyKotlin's data-saving functionality for now. It is not reliable and may cause data loss or unexpected behaviour.
+
+
+## USAGE EXAMPLES
+
+- `Spacer(modifier = Modifier.height(4.dp))` → `move(4)`
+- `Modifier.maxSize()` → `Mod.maxS()`
+
