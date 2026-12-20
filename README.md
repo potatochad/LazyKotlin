@@ -57,18 +57,16 @@ Do not use LazyKotlin's data-saving functionality for now. It is not reliable an
 
 ## USAGE EXAMPLES
 
-```kotlin
 Spacer(modifier = Modifier.height(4.dp))
-```
+
 ```kotlin
 move(4)
 ```
 
 ---
 
-```kotlin
 Modifier.maxSize()
-```
+
 ```kotlin
 Mod.maxS()
 ```
