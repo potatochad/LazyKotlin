@@ -64,6 +64,8 @@ Spacer(modifier = Modifier.height(4.dp))
 move(4)
 ```
 
+---
+
 ```kotlin
 Modifier.maxSize()
 ```
