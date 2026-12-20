@@ -30,8 +30,8 @@ var AppW by mState(0.dp)
 var AppDensity by mState(0f)
 internal var AppLazyH by mState(0.dp)
 
-val myAppRes: Int = App.applicationInfo.icon
-
+val myAppRes: Int
+    get() = App.applicationInfo.icon
 
 //compose scope (lives as long as compose: not recommended)
 lateinit var scope: CoroutineScope
