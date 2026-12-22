@@ -16,10 +16,32 @@ import androidx.compose.ui.layout.*
 import androidx.compose.foundation.gestures.*
 import androidx.compose.ui.input.pointer.*
 
+//does some fancy and weird logic
+fun Mod.space(
+    s: Any? = null,
+    x: Any? = null,
+    y: Any? = null
+): Mod {
+    if (s != null && x == null && y == null)
+        return padding(toDp(s))
 
+    if (s != null && x != null) {
+        return padding(
+            start = toDp(s),
+            end = toDp(s),
+            top = toDp(x),
+            bottom = toDp(x)
+        )
+    }
 
-fun Mod.space(s: Any): Mod = padding(toDp(s))
-fun Mod.space(x: Any, y: Any): Mod = padding(toDp(x), toDp(y))
+    return padding(
+        start = toDp(x ?: 0),
+        end = toDp(x ?: 0),
+        top = toDp(y ?: 0),
+        bottom = toDp(y ?: 0)
+    )
+}
+
 fun Mod.space(start: Any? = null, top: Any? = null, end: Any? = null, bottom: Any? = null): Mod = padding(toDp(start), toDp(top), toDp(end), toDp(bottom))
 
 
