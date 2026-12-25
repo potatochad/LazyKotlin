@@ -7,7 +7,6 @@ import com.lazy.kotlin.utils.apps.*
 import com.lazy.kotlin.utils.string.*
 import com.lazy.kotlin.utils.*
 import com.lazy.kotlin.*
-
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.getValue
@@ -24,13 +23,11 @@ import kotlin.properties.*
 import org.json.JSONObject
 
 
-fun Id() = UUID.randomUUID().toString()
-
-//basic data (‼️Dont change storage location)
+//basic data (!!Dont change storage location)
 private val basicTo = "Data"
 
 
-//rename
+//global (default to this)
 val AppData = LazyData()
 
 class LazyData(Where: Str = basicTo) {
@@ -243,6 +240,9 @@ inline fun <reified T : Any> SnapshotStateList<T>.add(block: T.() -> Unit) {
 		Vlog("error: ${e.message}")
 	}
 }
+
+
+fun Id() = UUID.randomUUID().toString()
 
 
 
