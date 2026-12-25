@@ -29,7 +29,8 @@ fun Id() = UUID.randomUUID().toString()
 //basic data (‼️Dont change storage location)
 private val basicTo = "Data"
 
-//treat as global objects
+
+//rename
 val AppData = LazyData()
 
 class LazyData(Where: Str = basicTo) {
