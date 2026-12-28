@@ -18,8 +18,8 @@ import androidx.compose.ui.input.pointer.*
 
 
 
-fun RowScope.safeWeight(): Mod = Mod.weight(1f, fill = false)
-
+fun RowScope.safeWeight(f: Float = 1f): Mod =
+    Mod.weight(f, fill = no)
 
 
 //does some fancy and weird logic
