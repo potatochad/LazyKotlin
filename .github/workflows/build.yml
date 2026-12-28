@@ -2,6 +2,8 @@ name: Build LazyKotlin
 
 on:
   push:
+    paths-ignore:
+      - '.github/workflows/**'
   workflow_dispatch:
 
 jobs:
