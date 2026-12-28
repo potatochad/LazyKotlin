@@ -16,6 +16,12 @@ import androidx.compose.ui.layout.*
 import androidx.compose.foundation.gestures.*
 import androidx.compose.ui.input.pointer.*
 
+
+
+fun RowScope.safeWeight(): Mod = Mod.weight(1f, fill = false)
+
+
+
 //does some fancy and weird logic
 fun Mod.space(
     s: Any? = null,
