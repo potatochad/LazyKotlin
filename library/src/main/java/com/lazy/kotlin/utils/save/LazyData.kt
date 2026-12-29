@@ -30,8 +30,9 @@ private val basicTo = "Data"
 //global (default to this)
 val AppData = LazyData()
 
-class LazyData(Where: Str = basicTo) {
-	val saveTo = Where
+class LazyData(val saveTo: Str = basicTo) {
+	operator fun <T> invoke(id: Str, x: T): T = get(id, x)
+
 
 	val prefs: SharedPreferences
         get() = App.getSharedPreferences(saveTo, Context.MODE_PRIVATE)
