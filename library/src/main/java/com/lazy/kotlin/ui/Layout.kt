@@ -80,7 +80,7 @@ fun EasyColumn(
 
 @Composable
 fun Center(ui: uiColumn){
-	LazzyColumn(Mod.maxS().center) { ui() }
+	EasyColumn(Mod.maxS().center) { ui() }
 }
 
 
