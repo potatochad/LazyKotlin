@@ -8,6 +8,9 @@ on:
         required: false
         type: string
         default: ""
+  push:
+    paths:
+      - '.github/workflows/ManualRelease.yml'
 
 permissions:
   contents: write
