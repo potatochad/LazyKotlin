@@ -31,6 +31,14 @@ object Device {
             insets.getBottom(this).toDp()
         }
     }
+	fun volume(volume: Int) {
+        val audio = App.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        audio.setStreamVolume(
+            AudioManager.STREAM_MUSIC,
+            volume.coerceIn(0, audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)),
+            0
+        )
+	}
 }
 
 
