@@ -53,7 +53,7 @@ fun EasyRow(
     space: Any = 0,
 	ui: uiRow,
 ) {
-	var baseMod = Mod.weight(1f).space(space)
+	var baseMod = Mod.space(space)
 	
     Row(
         baseMod.mix(new = mod),
@@ -71,7 +71,7 @@ fun EasyColumn(
     ui: uiColumn,
 ) {
     Column(
-        modifier = Mod.weight(1f).mix(new = mod),
+        modifier = Mod.mix(new = mod),
         verticalArrangement = AutoVerticalArrangement(mod),
         horizontalAlignment = AutoHorizontalAlignment(mod),
     ) {
