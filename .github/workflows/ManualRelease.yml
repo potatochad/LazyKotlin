@@ -1,6 +1,9 @@
 name: Manual Release
 
 on:
+  push:
+    paths:
+      - '.github/workflows/ManualRelease.yml'
   workflow_dispatch:
 
 jobs:
