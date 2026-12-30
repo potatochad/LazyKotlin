@@ -37,7 +37,7 @@ fun BottomAppBarPadding(ui: ui){
 		EasyColumn(Mod.h(AppLazyH)){
 			ui()
 		}
-		LazzyColumn(Mod.h(Device.bottomBarHeight()).black()){}
+		EasyColumn(Mod.h(Device.bottomBarHeight()).black()){}
 	}
 }
 
