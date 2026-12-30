@@ -351,7 +351,7 @@ fun LazyHeader(
 				move(8)
             }
 
-			LazzyRow(Mod.weight(1f)) { ui() }
+			EasyRow(Mod.weight(1f)) { ui() }
 		}
 
 		if (divider) LazyLine(color = gray)
