@@ -16,6 +16,7 @@ import kotlin.collections.*
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
 import com.lazy.kotlin.*
+import android.media.AudioManager
 
 
 object Device {
