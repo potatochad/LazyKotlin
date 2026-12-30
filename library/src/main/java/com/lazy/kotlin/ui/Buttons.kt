@@ -138,7 +138,7 @@ fun CheckRow(
 	EndUI: ui_<Bool> = { _ -> }
 ) {
 	EasyRow{
-		EasyRow(Mod.click { isChecked.it = !isChecked.it }, 0) {
+		EasyRow(Mod.click { isChecked.it = !isChecked.it }) {
 			Checkbox(
 				checked = isChecked.it,
 				onCheckedChange = { isChecked.it = it },
