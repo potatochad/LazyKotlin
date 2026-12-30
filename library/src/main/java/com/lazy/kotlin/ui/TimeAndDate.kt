@@ -269,7 +269,7 @@ fun ScheduleUI(
    }
    
        Column {
-          LazzyRow {
+          EasyRow {
               listOf("WEEKLY","MONTHLY","YEARLY","CUSTOM").forEach {
                   
                   Ctext(
