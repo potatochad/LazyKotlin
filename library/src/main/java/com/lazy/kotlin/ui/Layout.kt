@@ -48,6 +48,40 @@ import androidx.compose.ui.zIndex
 
 
 @Composable
+fun EasyRow(
+    mod: Mod = Mod,
+    space: Any = 0,
+	ui: uiRow,
+) {
+	var baseMod = Mod.weight(1f).space(space)
+	
+    Row(
+        baseMod.mix(new = mod),
+        horizontalArrangement = AutoHorizontalArrangement(mod),
+        verticalAlignment = AutoVerticalAlignment(mod),
+	) {
+        ui()
+    }
+}
+
+
+@Composable
+fun EasyColumn(
+    mod: Mod = Mod,
+    ui: uiColumn,
+) {
+    Column(
+        modifier = Mod.weight(1f).mix(new = mod),
+        verticalArrangement = AutoVerticalArrangement(mod),
+        horizontalAlignment = AutoHorizontalAlignment(mod),
+    ) {
+        ui()
+    }
+}
+
+
+
+@Composable
 fun Center(ui: uiColumn){
 	LazzyColumn(Mod.maxS().center) { ui() }
 }
