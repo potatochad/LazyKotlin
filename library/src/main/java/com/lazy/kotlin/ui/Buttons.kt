@@ -137,8 +137,8 @@ fun CheckRow(
 	isChecked: mStateBool,
 	EndUI: ui_<Bool> = { _ -> }
 ) {
-	LazzyRow{
-		LazzyRow(Mod.click { isChecked.it = !isChecked.it }, 0) {
+	EasyRow{
+		EasyRow(Mod.click { isChecked.it = !isChecked.it }, 0) {
 			Checkbox(
 				checked = isChecked.it,
 				onCheckedChange = { isChecked.it = it },
