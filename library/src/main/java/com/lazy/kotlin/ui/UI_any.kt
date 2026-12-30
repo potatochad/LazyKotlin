@@ -33,11 +33,11 @@ fun RuleCard(
 
 @Composable
 fun BottomAppBarPadding(ui: ui){
-	LazzyColumn {
-		LazzyColumn(Mod.h(AppLazyH)){
+	EasyColumn {
+		EasyColumn(Mod.h(AppLazyH)){
 			ui()
 		}
-		LazzyColumn(Mod.h(Device.bottomBarHeight()).black()){}
+		EasyColumn(Mod.h(Device.bottomBarHeight()).black()){}
 	}
 }
 
