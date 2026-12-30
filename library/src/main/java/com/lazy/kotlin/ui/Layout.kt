@@ -50,9 +50,10 @@ import androidx.compose.ui.zIndex
 
 @Composable
 fun EasyRow(
-    mod: Mod = Mod,
+    modifier: Mod = Mod,
 	ui: uiRow,
 ) {
+	val mod = modifier.centerY
     Row(
         mod,
         AutoHorizontalArrangement(mod),
@@ -64,9 +65,10 @@ fun EasyRow(
 
 @Composable
 fun EasyColumn(
-    mod: Mod = Mod,
+    modifier: Mod = Mod,
     ui: uiColumn,
 ) {
+	val mod = modifier.centerX
     Column(
         mod,
         AutoVerticalArrangement(mod),
