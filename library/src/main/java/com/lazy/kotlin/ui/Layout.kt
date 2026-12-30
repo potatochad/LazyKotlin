@@ -47,6 +47,37 @@ import kotlin.math.*
 import androidx.compose.ui.zIndex
 
 
+
+@Composable
+fun EasyRow(
+    mod: Mod = Mod,
+	ui: uiRow,
+) {
+    Row(
+        mod,
+        AutoHorizontalArrangement(mod),
+        AutoVerticalAlignment(mod),
+	) {
+        ui()
+    }
+}
+
+@Composable
+fun EasyColumn(
+    mod: Mod = Mod,
+    ui: uiColumn,
+) {
+    Column(
+        mod,
+        AutoVerticalArrangement(mod),
+        AutoHorizontalAlignment(mod),
+    ) {
+        ui()
+    }
+}
+
+
+
 @Composable
 fun Center(ui: uiColumn){
 	LazzyColumn(Mod.maxS().center) { ui() }
