@@ -1,17 +1,19 @@
 name: Manual Release
 
 on:
-  push:
-    paths:
-      - '.github/workflows/ManualRelease.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-java@v5
         with:
@@ -22,11 +24,25 @@ jobs:
         with:
           gradle-version: 8.13
 
+      - name: Get next version
+        id: version
+        run: |
+          LATEST=$(gh release list --limit 100 --json tagName --jq '.[].tagName' | grep -E '^[0-9]+$' | sort -n | tail -n 1)
+          NEXT=$(( ${LATEST:-0} + 1 ))
+          echo "version=$NEXT" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Build library
         run: gradle :library:assembleRelease
 
-      - name: Save release
-        uses: actions/upload-artifact@v4
-        with:
-          name: LazyKotlin-Release
-          path: library/build/outputs/aar/*.aar
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          git tag "$VERSION"
+          git push origin "$VERSION"
+          gh release create "$VERSION" \
+            --title "LazyKotlin $VERSION" \
+            --generate-notes
