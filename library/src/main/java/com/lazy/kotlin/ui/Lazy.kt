@@ -250,7 +250,7 @@ fun LazyMore(
     val rotation by animateFloatAsState(targetValue = if (expanded) 90f else 0f)
 
     Column {
-        LazzyRow(Mod.maxW().clickable { expanded = !expanded }.space(8).centerY) {
+        EasyRow(Mod.maxW().clickable { expanded = !expanded }.space(8).centerY) {
             Icon(
                 imageVector = Icons.Default.ChevronRight,
                 contentDescription = if (expanded) "Show less" else "Show more",
@@ -306,7 +306,7 @@ fun LazyItem(
 		).maxW().clickable(enabled = onClick != null) { onClick?.invoke() },
 		modUI = modUI,
 	){
-		LazzyRow(space=4){
+		EasyRow(Mod.space(4)){
 			icon()
 			move(6)
 
@@ -336,7 +336,7 @@ fun LazyHeader(
     Column(mod) {
         move(h = StatusBarHeight()/3)
 
-        LazzyRow(
+        EasyRow(
             Mod.maxW().black().space(0, 12).h(h),
         ) {
             if (backIcon) {
@@ -351,7 +351,7 @@ fun LazyHeader(
 				move(8)
             }
 
-			LazzyRow(Mod.weight(1f)) { ui() }
+			EasyRow(Mod.weight(1f)) { ui() }
 		}
 
 		if (divider) LazyLine(color = gray)
@@ -421,7 +421,7 @@ fun LazyBigPopup(
 			Column(
 				mod.round(12).background(Color.DarkGray).click(no){},
 			) {
-				LazzyRow(Mod.centerX, space = 8) {
+				EasyRow(Mod.space(8)) {
 					Text(title.size(18))
 				}
 				Box(Mod.weight(1f)) { 
@@ -551,7 +551,7 @@ fun LazyMenu(
             menu = no
         }
     ) {
-        Box( Mod.maxS()
+        Box(Mod.maxS()
                 .background(faded(Color.Black, backgroundAlpha))
                 .clickable(
                     indication = null,
@@ -562,7 +562,7 @@ fun LazyMenu(
                 }
         )
 
-        Box( Mod.offset { IntOffset(offsetX.roundToPx(), 0) }
+        Box(Mod.offset { IntOffset(offsetX.roundToPx(), 0) }
                 .w(AppW / 2 + 30.dp)
                 .maxH()
                 .background(darkGray)
