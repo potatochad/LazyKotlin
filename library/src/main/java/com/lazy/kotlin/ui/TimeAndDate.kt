@@ -286,7 +286,7 @@ fun ScheduleUI(
               }
           }
           if (type == "WEEKLY"){
-              LazzyRow {
+              EasyRow {
                   listOf("MO","TU","WE","TH","FR","SA","SU").forEach {
                       var Ifselect by r(it in weekDays)
                       Ctext(
@@ -307,13 +307,13 @@ fun ScheduleUI(
               } 
           }
           
-          LazzyRow {
+          EasyRow {
               Text("Repeat every")
               TinyInput(repeatEvery, Mod.w(80), maxLetters = 5, isInt = yes){  
                   repeatEvery = toInt(it)
               }
           }
-          LazzyRow {
+          EasyRow {
               var showDatePicker by r(no)
 
               Text("Start date: ")
