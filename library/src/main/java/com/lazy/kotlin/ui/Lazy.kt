@@ -214,40 +214,6 @@ fun LazyLine(
 }
 
 
-//MOVE TO LAYOUT.KT; RENAME TO EASYROW AND COLUMN
-//ALSO FIX DEFAULTS (COLUMN IS CENTER, ROW CENTER TOPDOWN)
-@Composable
-fun LazzyRow(
-    mod: Mod = Mod,
-    space: Any = 0,
-	ui: uiRow,
-) {
-	var baseMod = Mod.maxW().space(space)
-	
-    Row(
-        baseMod.mix(new = mod),
-        horizontalArrangement = AutoHorizontalArrangement(mod),
-        verticalAlignment = AutoVerticalAlignment(mod),
-	) {
-        ui()
-    }
-}
-
-@Composable
-fun LazzyColumn(
-    mod: Mod = Mod,
-    ui: uiColumn,
-) {
-    Column(
-        modifier = Mod.maxW().mix(new = mod),
-        verticalArrangement = AutoVerticalArrangement(mod),
-        horizontalAlignment = AutoHorizontalAlignment(mod),
-    ) {
-        ui()
-    }
-}
-
-
 
 @Composable
 fun LazyCard(
