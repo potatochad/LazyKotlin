@@ -1,15 +1,134 @@
-package com.lazy.kotlin.utils.list
+/*
+USAGE:
+//class itself is EasyList
+val list = easyList("Apple", "Banana")
 
-import com.lazy.kotlin.utils.save.*
-import com.lazy.kotlin.utils.string.*
-import com.lazy.kotlin.utils.*
+list.add("Orange")
+list.remove("Apple")
+list.removeAt(0)
+list.clear()
+
+list.each { item ->
+    Vlog(item)
+}
+
+list.each { index, item ->
+    Vlog("$index: $item")
+}
+
+list.any { it == "Banana" }
+list.filter { it == "Banana" }
+
+list.size
+list.empty
+list.notEmpty
+
+list.onAdd { item -> }
+list.onRemove { item -> }
+list.onAddAll { items -> }
+
+list += "Grape"
+list -= "Grape"
+
+//USE ALWAYS remember {} for Compose
+val saved = rEasyList("Apple", "Banana")
+*/
+
+
+package com.productivity.blockwise.Imports.Utils.Generic_list
+
+import com.productivity.blockwise.Imports.Utils.SaveData.*
+import com.productivity.blockwise.Imports.Utils.String.*
 import kotlin.collections.*
 import androidx.compose.runtime.Composable
+import com.productivity.blockwise.Imports.Utils.*
+import com.lazy.kotlin.utils.log.*
+
+
+fun <T> easyList(vararg items: T) = EasyList(*items)
+fun <T> easyList(items: Iterable<T>) = EasyList(items)
+
+
+// INSIDE CODE
+//ONLY USE function: MYYY EACH, REMOVE, ADD
+class EasyList<T> : EasyListExtra<T> {
+    constructor(vararg items: T) : super(items.toList())
+    constructor(items: Iterable<T>) : super(items)
+    
+    val id = Id()
+
+    
+    val size get() = it.size
+    val notEmpty get() = it.notEmpty
+    val empty get() = it.empty
+
+
+    fun clear() {
+        it.toList().forEach { item ->
+            remove(item)
+        }
+    }
+
+    fun removeAt(index: Int) {
+        it.getOrNull(index)?.let { item ->
+            remove(item)
+        }
+    }
+
+
+    fun each(block: (T) -> Unit) {
+        each { _, item ->
+            block(item)
+        }
+    }
+
+    fun each(block: (Int, T) -> Unit) {
+        eachDepth++
+        try {
+            for (index in it.indices) {
+                block(index, it[index])
+            }
+        } finally {
+            eachDepth--
+
+            if (eachDepth == 0) {
+                pending.forEach { it() }
+                pending.clear()
+            }
+
+        }
+    }
+
+
+    fun any(logic: (T) -> Bool): Bool {
+        var found = no
+
+        each { item ->
+            if (logic(item)) found = yes
+        }
+
+        return found
+    }
+    
+    
+    fun filter(logic: (T) -> Bool): EasyList<T> {
+        val result = EasyList<T>()
+        
+        each { _, item ->
+            if (logic(item)) {
+                result.add(item)
+            }
+        }
+        return result
+    }
+
+}
+
 
 
 abstract class EasyListExtra<T>(
     items: Iterable<T>
-) : Iterable<T> {
+) {
     var it = mStateList<T>().apply { addAll(items) }
     
     var onAdd: mList<T>.(T) -> Unit = {}
@@ -70,83 +189,13 @@ abstract class EasyListExtra<T>(
     
     operator fun plusAssign(item: T) = add(item)
     operator fun minusAssign(item: T) = remove(item)
-    
-    //‼️ dont use!: shall crash onRemove
-    override fun iterator(): Iterator<T> = it.iterator()
 }
 
-
-
-//‼️‼️ INSIDE CODE
-//ONLY USE function ‼️ MYYY EACH, REMOVE, ADD
-class EasyList<T> : EasyListExtra<T> {
-    constructor(vararg items: T) : super(items.toList())
-    constructor(items: Iterable<T>) : super(items)
-    
-    val id = Id()
-
-    
-    val size get() = it.size
-    val notEmpty get() = it.notEmpty
-    val empty get() = it.empty
-
-
-    fun clear() {
-        it.toList().forEach { item ->
-            remove(item)
-        }
-    }
-
-    fun removeAt(index: Int) {
-        it.getOrNull(index)?.let { item ->
-            remove(item)
-        }
-    }
-
-
-    fun each(block: (T) -> Unit) {
-        each { _, item ->
-            block(item)
-        }
-    }
-
-    fun each(block: (Int, T) -> Unit) {
-        eachDepth++
-        try {
-            for (index in it.indices) {
-                block(index, it[index])
-            }
-        } finally {
-            eachDepth--
-
-            if (eachDepth == 0) {
-                pending.forEach { it() }
-                pending.clear()
-            }
-
-        }
-    }
-    
-    
-    fun filter(logic: (T) -> Bool): EasyList<T> {
-        val result = EasyList<T>()
-        
-        each { _, item ->
-            if (logic(item)) {
-                result.add(item)
-            }
-        }
-        return result
-    }
-
-
-
-}
 
 
 
 @Composable
-fun <T> rEasyList(vararg items: T) = r { EasyList(*items) }
+fun <T> rEasyList(vararg items: T) = r { easyList(*items) }
 
 fun <T, L : EasyListExtra<T>> L.onAdd(
     block: mList<T>.(T) -> Unit
@@ -167,5 +216,3 @@ fun <T, L : EasyListExtra<T>> L.onAddAll(
     onAddAll = block
     return this
 }
-
-
