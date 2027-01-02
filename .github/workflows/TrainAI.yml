@@ -3,13 +3,6 @@ name: Train AI on Kotlin Code
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - '**.kt'
-      - '**.kts'
-      - 'training/**'
 
 permissions:
   contents: read
