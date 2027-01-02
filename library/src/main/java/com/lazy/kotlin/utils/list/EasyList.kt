@@ -37,12 +37,10 @@ val saved = rEasyList("Apple", "Banana")
 
 package com.productivity.blockwise.Imports.Utils.Generic_list
 
-import com.productivity.blockwise.Imports.Utils.SaveData.*
-import com.productivity.blockwise.Imports.Utils.String.*
 import kotlin.collections.*
 import androidx.compose.runtime.Composable
-import com.productivity.blockwise.Imports.Utils.*
 import com.lazy.kotlin.utils.log.*
+
 
 
 fun <T> easyList(vararg items: T) = EasyList(*items)
