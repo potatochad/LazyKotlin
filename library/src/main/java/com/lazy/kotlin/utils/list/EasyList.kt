@@ -35,7 +35,7 @@ val saved = rEasyList("Apple", "Banana")
 */
 
 
-package com.productivity.blockwise.Imports.Utils.Generic_list
+package com.lazy.kotlin.utils.list
 
 import kotlin.collections.*
 import androidx.compose.runtime.Composable
