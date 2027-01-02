@@ -18,6 +18,9 @@ import androidx.core.view.*
 import kotlinx.coroutines.*
 import java.lang.ref.WeakReference
 import com.lazy.kotlin.utils.log.*
+import kotlin.reflect.KProperty0
+
+fun <T> isInit(x: KProperty0<T>) = x.isLateinit && x.isInitialized
 
 
 lateinit var App: Context
@@ -30,7 +33,9 @@ var AppW by mState(0.dp)
 var AppDensity by mState(0f)
 internal var AppLazyH by mState(0.dp)
 
-lateinit var myAppRes: Int
+val myAppRes: Int by lazy { //only when need it
+    App.applicationInfo.icon
+}
 
 //compose scope (lives as long as compose: not recommended)
 lateinit var scope: CoroutineScope
