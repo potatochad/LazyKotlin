@@ -20,8 +20,6 @@ import java.lang.ref.WeakReference
 import com.lazy.kotlin.utils.log.*
 import kotlin.reflect.KProperty0
 
-fun <T> isInit(x: KProperty0<T>) = x.isLateinit && x.isInitialized
-
 
 lateinit var App: Context
 lateinit var pkgMyApp: Str
@@ -64,7 +62,6 @@ object LazyKotlin {
     fun Init(app: Application) {
 		
         App = app.applicationContext
-		myAppRes = App.applicationInfo.icon
         pkgMyApp = App.packageName
 		
         try {
