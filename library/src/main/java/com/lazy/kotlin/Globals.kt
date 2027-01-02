@@ -30,8 +30,7 @@ var AppW by mState(0.dp)
 var AppDensity by mState(0f)
 internal var AppLazyH by mState(0.dp)
 
-val myAppRes: Int
-    get() = App.applicationInfo.icon
+lateinit var myAppRes: Int
 
 //compose scope (lives as long as compose: not recommended)
 lateinit var scope: CoroutineScope
@@ -58,6 +57,11 @@ object AppActivity {
 
 object LazyKotlin {
     fun Init(app: Application) {
+		
+        App = app.applicationContext
+		myAppRes = App.applicationInfo.icon
+        pkgMyApp = App.packageName
+		
         try {
 			AppCrash.printLastCrash(app)
 			AppCrash.install(app)
@@ -65,8 +69,6 @@ object LazyKotlin {
 			log("Logging crashed: ${e.message}")
         }
         
-        App = app.applicationContext
-        pkgMyApp = App.packageName
 
         appWorker = OneWorker()
         appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
